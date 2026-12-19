@@ -1,0 +1,618 @@
+{
+  "editorial": {
+    "decision": "publish",
+    "question": "What does the available RAN1#127 and RAN4#121 record, enriched by December follow-up and plenary reporting, establish about the major decisions in physical-layer algorithms, radio implementation and measurement requirements?",
+    "answer": "Wake-up gains must be conditioned on sleep/measurement cycles; short control codes must tolerate scheduling mismatch; coherent transmission requires distinct stability and reciprocity tests; RF coexistence depends on power control and site geometry; mobility forecasts need a reference and fallback; NTN command design has progressed while settling and phase continuity remain open.",
+    "mechanism": "Wake-up reception, short UCI channel coding, MIMO precoding/calibration, adjacent-channel interference, prediction and measurement gaps, and relative satellite corrections.",
+    "tradeoff": "Power and coverage gains, processing reuse, and scheduling flexibility must be weighed against measurement availability, robustness, hardware tolerance and test reproducibility.",
+    "consequence": "Future RAN1 and RAN4 evaluations need meaningful comparative baselines and concrete measurement/reference conditions.",
+    "novelty": "December 18 post-127 WUS summary and newly extracted Boston status report supplement unused Calgary company papers; distinct from December 12 sparse-sounding, uplink WUS, synchronization and device architecture coverage.",
+    "uncertainty": "Several study options are unresolved; raw extraction lacks result figures and agreement tables. No January meeting outcome is inferred.",
+    "source_ids": [
+      "R1-2611114",
+      "R1-2610824",
+      "R4-2630078",
+      "R4-2630268",
+      "R4-2631688",
+      "R4-2631892",
+      "R4-2630500",
+      "R4-2631479",
+      "R1-2611085",
+      "RP-262891"
+    ],
+    "analysis_excerpt": "A tighter coherent-transmission limit only earns its cost if it improves performance over a usable non-coherent mode, just as a wake-up gain must account for the measurements that still have to be made."
+  },
+  "coverage": {
+    "topics": [
+      {
+        "domain": "energy_saving",
+        "heading": "Wake-up reception depends on the measurement schedule",
+        "working_groups": [
+          "RAN1"
+        ],
+        "source_ids": [
+          "R1-2611114",
+          "R1-2609877",
+          "R1-2609625"
+        ],
+        "finding": "Post-Calgary refinement separates matched-cycle savings from results with changed measurement and sleep assumptions.",
+        "mechanism": "Low-power wake-up monitoring replaces some regular control monitoring while measurements still consume energy.",
+        "tradeoff": "Energy savings depend on traffic, sleep-state transition and measurement duty cycle.",
+        "next_step": "Align light-sleep assumptions and measurement availability/accuracy.",
+        "analysis_excerpt": "A fair wake-up comparison needs to hold measurement availability and accuracy fixed or quantify the price of changing them."
+      },
+      {
+        "domain": "control_access",
+        "heading": "Short acknowledgements expose a coding interoperability problem",
+        "working_groups": [
+          "RAN1"
+        ],
+        "source_ids": [
+          "R1-2610309",
+          "R1-2610810",
+          "R1-2610856",
+          "R1-2610901",
+          "R1-2610824",
+          "R1-2610967"
+        ],
+        "finding": "AccelerComm and Apple seek polar-code gains, while Qualcomm, Samsung and Nokia emphasize RM implementation and robustness.",
+        "mechanism": "Short-block coding and rate matching protect UCI, including acknowledgement messages.",
+        "tradeoff": "Potential coverage gain versus decoder configuration and payload mismatch robustness.",
+        "next_step": "Compare enhanced RM and polar on known-bit and missed-control cases.",
+        "analysis_excerpt": "The comparison must measure the cost of a wrong acknowledgement as well as the coding gain when both ends agree on the payload."
+      },
+      {
+        "domain": "mimo_csi_beamforming",
+        "heading": "Coherent uplink needs two different calibration measurements",
+        "working_groups": [
+          "RAN1",
+          "RAN4"
+        ],
+        "source_ids": [
+          "R1-2606899",
+          "R4-2630078",
+          "R4-2630268",
+          "R4-2631020"
+        ],
+        "finding": "RAN4 proposals refine the existing coherence baseline and distinguish downlink-derived reciprocity from transmit stability.",
+        "mechanism": "Control of relative amplitude and phase from estimation to data transmission.",
+        "tradeoff": "Tighter hardware tolerance versus algorithm gain, and distinct reference instants for different procedures.",
+        "next_step": "Compare coherent and non-coherent throughput and establish reciprocity targets with a CSI-RS reference.",
+        "analysis_excerpt": "The current SRS-referenced test can pass even if the precoder has already been corrupted by a fixed transmit/receive mismatch."
+      },
+      {
+        "domain": "spectrum_rf",
+        "heading": "Site sharing changes the uplink emissions calculation",
+        "working_groups": [
+          "RAN4"
+        ],
+        "source_ids": [
+          "R4-2631688",
+          "R4-2631689",
+          "R4-2631892"
+        ],
+        "finding": "Ericsson evaluates power-control models; MediaTek, Verizon and Vodafone propose analyzing deployment-specific emissions relaxation.",
+        "mechanism": "ACIR and received interference depend on transmit power, adjacent leakage, receiver rejection and site geometry.",
+        "tradeoff": "Uplink power gain versus neighbor-network protection and signaling obligations.",
+        "next_step": "Evaluate non-aligned/partially shared sites and realistic power-control distributions before any relaxed limit.",
+        "analysis_excerpt": "The useful power gain is conditional on geometry and coordination."
+      },
+      {
+        "domain": "ai_ml",
+        "heading": "Predictive mobility needs a measurable reference",
+        "working_groups": [
+          "RAN4"
+        ],
+        "source_ids": [
+          "R4-2631479",
+          "R4-2630500",
+          "R4-2631166",
+          "R4-2630499"
+        ],
+        "finding": "Apple, Ericsson and Huawei disagree on fallback measurement accounting, known-cell treatment and ground truth.",
+        "mechanism": "Temporal and cross-frequency RSRP prediction, with measurement-gap activation when monitoring or fallback requires physical measurements.",
+        "tradeoff": "Prediction can save measurements while complicating reference accuracy and handover readiness.",
+        "next_step": "Specify prediction-window-conditioned accuracy, gap accounting and independent test reference.",
+        "analysis_excerpt": "A credible accuracy requirement needs a reference whose timing and error are defined independently of the algorithm being tested."
+      },
+      {
+        "domain": "satellite_ntn",
+        "heading": "Satellite frequency corrections reach the phase-continuity rules",
+        "working_groups": [
+          "RAN1",
+          "RAN4"
+        ],
+        "source_ids": [
+          "R1-2611085",
+          "R4-2630466",
+          "R4-2631116",
+          "RP-262891",
+          "R1-2610396",
+          "R4-2631992",
+          "R4-2630076"
+        ],
+        "finding": "RAN1 records command design agreements while the new plenary status report documents unsettled RF settling and phase exceptions.",
+        "mechanism": "Relative frequency correction and timing advance compensate residual position and Doppler errors.",
+        "tradeoff": "Fast correction versus timing continuity, reference-signal combining and testable settling requirements.",
+        "next_step": "Specify transition behavior, settling interval, phase continuity and initial timing limits.",
+        "analysis_excerpt": "The choice of settling-time exception and the scope of the phase-continuity requirement therefore determine when the scheduler can use those reference-signal features."
+      }
+    ]
+  },
+  "claims": [
+    {
+      "claim": "The December 1-11 discussion follows observations adopted in principle in Calgary, with light-sleep refinement at cycles >=40 ms.",
+      "tdoc_id": "R1-2611114",
+      "passage": "This contribution summarize the discussion during the email discussion as below:\n26.   [Post-127-R20-6GR-DL WUS-RRC state] Email discussion on observations for 6GR DL WUS from Dec.1st to Dec. 11th, 2026, Xin (vivo)\n6GR DL WUS in RRC connected (case 2, resource overhead)\nFurther refinement if any, to observation 1 to observation 8 together with assumptions in section 9.1 in R1-2610913\nRSRP RRM measurement accuracy\n6GR DL WUS operation in RRC connected\nCase 1: \nThe following has been agreed in RAN1#127:\nObservation\nAdopt observation 1 to observation 8 together with assumptions in section 9.1 in R1-2610913 in principle. \nNote: further refinement if any, can be done in post-RAN1 #127 email discussion (For light sleep during DL WUS monitoring, the results with DL-WUS/CDRX cycle larger than or equal to 40ms will be further discussed in post-RAN1 #127 email discussion)"
+    },
+    {
+      "claim": "Second-round deep-sleep WUS ranges for FTP3 and IM at 40 ms and the Samsung 10 ms vs 160 ms comparison, with stated measurement and device-configuration caveats.",
+      "tdoc_id": "R1-2611114",
+      "passage": "Updates in 2nd round \nObservation 2r3: Compared with CDRX only and serving cell RRM/RLM measurement performed by non-EE processing (case 1-1), 6GR DL WUS with/without CDRX and serving cell RRM/RLM measurement performed by non-EE processing (case 1-3/1-5) can provide\nFor FTP3 \n6GR DL WUS with/without CDRX can provide\nFor deep sleep during DL WUS monitoring, \nResults in [2],[5],[7],[10],[14],[21],[33] show that mean UE energy saving gain 15.27%~16.44% when WUS/CDRX cycle is 40ms in case 1-3/1-5 and CDRX cycle is 40ms in case 1-1, RRM/RLM cycle is 40ms in case 1-3/1-5 and 40ms in case 1-1\nResults in [2],[4],[5],[7],[11],[12],[14],[15],[33] show that mean UE energy saving gain 8.30%~14.65%when WUS/CDRX cycle is 160ms in case 1-3/1-5 and CDRX cycle is 160ms in case 1-1, RRM/RLM cycle is 160ms/160ms~480ms/160ms in case 1-3/1-5 and case 1-1\nResults in [10],[15],[21] show that mean UE energy saving gain 29.26%~30.42%when WUS/CDRX cycle is 20ms~40ms in case 1-3/1-5 and CDRX cycle is 40ms in case 1-1, RRM/RLM cycle is 40ms~160ms in case 1-3/1-5 and 40ms~160ms in case 1-1\nResults in [21] show that mean UE energy saving gain 1.64%~1.64% when WUS/CDRX cycle is 20ms in case 1-3/1-5 and CDRX cycle is 160ms in case 1-1, RRM/RLM cycle is 40ms in case 1-3/1-5 and 40ms in case 1-1\nResults in [11] show that mean UE energy saving gain 42.29%~50.73% when WUS/CDRX cycle is 5ms in case 1-3/1-5 and CDRX cycle is 160ms in case 1-1, RRM/RLM cycle is 160ms/80ms~160ms/160ms in case 1-3/1-5 and 160ms in case 1-1. The evaluation assumes all UEs share the same C-DRX/WUS configurations.\nResults in [11] show that mean UE energy saving gain 49.23%~57.64% when WUS/CDRX cycle is 10ms in case 1-3/1-5 and CDRX cycle is 160ms in case 1-1, RRM/RLM cycle is 160ms/80ms~160ms/160ms in case 1-3/1-5 and 160ms in case 1-1. The evaluation assumes all UEs share the same C-DRX/WUS configurations.\nResults in [34] show that mean UE energy saving gain 13.22%~13.89%when WUS/CDRX cycle is 80ms in case 1-3/1-5 and CDRX cycle is 80ms in case 1-1, RRM/RLM cycle is 640ms in case 1-3/1-5 and 640ms in case 1-1\nResults in [16],[26],[34] show that mean UE energy saving gain 6.62%~6.72%when WUS/CDRX cycle is 160ms in case 1-3/1-5 and CDRX cycle is 160ms in case 1-1, RRM/RLM cycle is 240ms/240ms~640ms/480ms in case 1-3/1-5 and 240ms~640ms in case 1-1\nResults in [12] show that mean UE energy saving gain 82.89%~82.89% when WUS/CDRX cycle is 160ms in case 1-5 and CDRX cycle is 160ms in case 1-1, RRM/RLM cycle is 480ms/160ms in case 1-5 and case 1-1. And PDCCH skipping is only assumed in case 1-5.\nFor light sleep during DL WUS monitoring, \nResults in [11],[16] show that mean UE energy saving gain 28.53%~30.44% when WUS/CDRX cycle is 5ms~20ms in case 1-3/1-5 and CDRX cycle is 160ms in casse 1-1, RRM/RLM cycle is 160ms~640ms in case 1-3/1-5 and 160ms~640ms in case 1-1\nFor IM\n6GR DL WUS with/without CDRX can provide\nFor deep sleep during DL WUS monitoring, \nResults in [5],[7],[10],[21],[33] show that mean UE energy saving gain 39.18%~39.40% when WUS/CDRX cycle is 40ms in case 1-3/1-5 and CDRX cycle is 40ms in case 1-1, RRM/RLM cycle is 40ms in case 1-3/1-5 and 40ms in case 1-1 \nResults in [5],[7],[10],[12],[33] show that mean UE energy saving gain 27.78%~35.46% when WUS/CDRX cycle is 160ms~320ms in case 1-3/1-5 and CDRX cycle is 160ms~320ms in case 1-1, RRM/RLM cycle is 160ms/160ms~960ms/320ms in case 1-3/1-5 and 160ms~960ms in case 1-1\nResults in [10],[21] show that mean UE energy saving gain 58.52%~58.82% when WUS/CDRX cycle is 20ms~40ms in case 1-3/1-5 and CDRX cycle is 40ms in case 1-1, RRM/RLM cycle is 40ms~160ms in case 1-3/1-5 and 40ms in case 1-1\nResults in [10],[34] show that Mean UE energy saving gain 18.04%~18.24% when WUS/CDRX cycle is 160ms~320ms in case 1-3/1-5 and CDRX cycle is 160ms~320ms in case 1-1, RRM/RLM cycle is 640ms in case 1-3/1-5 and 320ms~640ms in case 1-1\nResults in [12] show that mean UE energy saving gain 77.03%~77.03% when WUS/CDRX cycle is 320ms in case 1-5 and CDRX cycle is 320ms in case 1-1, RRM/RLM cycle is 960ms/320ms in case 1-5 and case 1-1\nFor XR\n6GR DL WUS with/without CDRX can provide\nResults in [12],[14] show that mean UE energy saving gain 24.8%~38.01%."
+    },
+    {
+      "claim": "Moderator identifies reference [11] as Samsung R1-2609625.",
+      "tdoc_id": "R1-2611114",
+      "passage": "[11]\tR1-2609625 Discussion on WUS operation in RRC states, Samsung"
+    },
+    {
+      "claim": "Apple proposes WUS with C-DRX and independent measurement-cycle configuration.",
+      "tdoc_id": "R1-2609877",
+      "passage": "Proposal 7: For 6GR connected mode, consider a unified WUS-based framework to replace NR DCP and LP-WUS.\nThe framework should include the necessary support for the implementation of both EE processing and non-EE processing for WUS (e.g. by supporting different wake-up delay).\nProposal 8: For 6GR connected mode, consider the support of DL WUS with C-DRX only, and separate configuration of measurement cycle and C-DRX cycle."
+    },
+    {
+      "claim": "Apple observes comparable WUS with/without C-DRX performance if all stated timers and measurement cycle are matched.",
+      "tdoc_id": "R1-2609877",
+      "passage": "Observation 2: WUS + C-DRX Mode 1 (WUS replacing DCP) and WUS without C-DRX perform essentially the same in terms of both UE power consumption and UPT, assuming that they are configured with the same monitoring periodicity, on duration, inactivity timer, and the same measurement cycle."
+    },
+    {
+      "claim": "Samsung proposes a single C-DRX framework, one-to-one control monitoring association, unified offset, and no simultaneous monitoring.",
+      "tdoc_id": "R1-2609625",
+      "passage": "Proposal 1: RAN1 shall study a single discontinuous DL WUS monitoring framework with C-DRX configuration for PDCCH monitoring in RRC CONNECTED state. \nProposal 2: RAN1 shall focus on 1-to-1 association relationship between DL WUS monitoring occasion and the time duration for PDCCH monitoring in C-DRX in RRC CONNECTED state.\nFor long periodicity for both DL WUS and C-DRX cases, multiple UE groups can be configured by aNB and a UE group is associated with a single MO.\nThe repetition number of DL WUS sequence in one MO can be configured by the aNB.\nProposal 3: RAN1 shall study a single/unified time offset between DL WUS monitoring occasion and the start of PDCCH monitoring for all device types and various sleep states in RRC CONNECTED state.\nProposal 4: Simultaneous monitoring of DL WUS and PDCCH at a time is not supported in DL WUS design in 6GR.\nDo not support using DL WUS to extend active time for PDCCH monitoring for DL WUS only cases."
+    },
+    {
+      "claim": "Samsung proposes limiting EE intra-frequency neighbor-cell measurements to synchronous cases.",
+      "tdoc_id": "R1-2609625",
+      "passage": "Proposal 21: For intra-frequency neighboring cell RRM measurements by EE processing in RRC IDLE and RRC CONNECTED states, the applicable scenarios should be limited to the synchronous case only."
+    },
+    {
+      "claim": "Samsung proposes conventional processing for cell detection and identification.",
+      "tdoc_id": "R1-2609625",
+      "passage": "Proposal 22: For cell detection/identification, it can be performed via non-EE processing power state."
+    },
+    {
+      "claim": "Apple finds little power difference from EE serving-cell measurements alone with conventional neighboring measurements.",
+      "tdoc_id": "R1-2609877",
+      "passage": "When both serving cell and intra-frequency neighbor cell measurement are considered, performing serving cell RRM/RLM measurement with EE or non-EE processing alone does not make much difference in UE power consumption (Case 2-3 and 2-4 are the same/similar). Using EE processing for both serving and neighbor cell measurements provide 2~4% additional UE power saving gain."
+    },
+    {
+      "claim": "Moderator reports RSRP difference under -8/-8.1 dB conditions with two Rx chains for one and four samples.",
+      "tdoc_id": "R1-2611114",
+      "passage": "At SNR/SINR = -8/-8.1 dB, same-Rx, 2Rx:\nwith 1 sample: results in [14],[26] show the estimated difference in RSRP accuracy between non-EE and EE processing is +0.01 dB ~ +0.68 dB ([14] : +0.01, [26] : +0.68)\nwith 2 samples: results in [14],[10],[26] show the estimated difference in RSRP accuracy between non-EE and EE processing is +0 dB ~ +0.48 dB ([14] : +0, [10] : +0.40, [26] :+0.48)\nwith 3 samples: results in [10],[26] show the estimated difference in RSRP accuracy between non-EE and EE processing is +0.38 dB ~ +0.45 dB ([10] : +0.38, [26] : +0.45)\nwith 4 samples: results in [14],[10],[26] show the estimated difference in RSRP accuracy between non-EE and EE processing is +0.01 dB ~ +0.40 dB ([14] : +0.01, [10] : +0.38, [26] :+0.40)\nwith 5 samples: results in [10] show the estimated difference in RSRP accuracy between non-EE and EE processing is +0.39 dB ([10] : +0.39)"
+    },
+    {
+      "claim": "AccelerComm identifies 32-bit RM limit and proposes reusing polar SCL decoder with reconfigured positions.",
+      "tdoc_id": "R1-2610309",
+      "passage": "Observation 1: NR RM coding for very short UCI is limited by its fixed mother code length of 32, which may constrain low-code-rate performance.\nObservation 2: Polar coding for 3–11-bit UCI can benefit from the larger mother code size already supported by the NR polar coding framework.\nObservation 3: The extension of NR polar coding to 3–11-bit UCI is expected to mainly require re-configuration of information, frozen and PC-frozen bit positions, rather than a fundamentally different SCL decoder architecture.\nObservation 4: Reuse of the NR polar SCL decoder architecture is an important implementation advantage for 6GR short-UCI coding."
+    },
+    {
+      "claim": "AccelerComm explicitly proposes short-UCI polar coding.",
+      "tdoc_id": "R1-2610309",
+      "passage": "Proposal 1: Support the use of polar coding for 3–11-bit UCI in 6G."
+    },
+    {
+      "claim": "Apple proposes hybrid thresholds and reports 0.51 dB gain, proximity to best candidate, 15 configurations and six parity-check bits.",
+      "tdoc_id": "R1-2610810",
+      "passage": "Proposal A.1: For UCI payload sizes of 3–11 bits, RAN1 should adopt a hybrid coding solution that retains NR RM for A ≤ 6 or E ≤ 32 and extends the existing NR PC-Polar coding scheme to A = 7-11 for E > 32. The PC-Polar extension should prioritize maximum reuse of existing NR coding procedures, limited configuration storage, and compatibility with simplified SCL decoding, while preserving meaningful low-rate coding gains.\nObservation A.2: For A = 7-11 and E > 32, the proposed hybrid scheme achieves an average coding gain of 0.51 dB over NR RM, while operating within 0.017 dB on average of the best evaluated candidate at each configuration. This performance is obtained with only 15 code configurations, at most six PC bits per code, and simplified decoding-tree sizes comparable to those of existing NR 12-19 UCI PC-Polar codes."
+    },
+    {
+      "claim": "Apple reports 458 bits additional storage across the 15 code configurations.",
+      "tdoc_id": "R1-2610810",
+      "passage": "Observation A.3: The proposed hybrid scheme requires only 458 bits of additional storage across 15 PC-Polar code configurations, with information-set modifications compactly represented as ranks in the existing NR reliability sequence. All remaining components, including PC-bit positions, are derived from existing NR tables and simple construction rules, demonstrating that meaningful coding gains can be achieved with negligible additional configuration storage."
+    },
+    {
+      "claim": "Samsung explicitly proposes retaining RM for short UCI.",
+      "tdoc_id": "R1-2610856",
+      "passage": "Proposal 6: RAN1 should conclude that no practically meaningful drawback of the 5G RM code has been demonstrated for 3–11-bit UCI that warrants replacing it. The existing 5G RM code should therefore be retained for 6GR."
+    },
+    {
+      "claim": "Nokia proposes retaining existing NR short-block codes.",
+      "tdoc_id": "R1-2610901",
+      "passage": "Proposal 16: For 6G, block codes for small block lengths should be kept the same as in 5G."
+    },
+    {
+      "claim": "Qualcomm reports interleaver solution and 64-bit RM gain up to 0.5 dB for E <=128.",
+      "tdoc_id": "R1-2610824",
+      "passage": "Observation 10: The rank deficiency issue of 5G RM codes can be resolved by introducing an interleaver to 5G RM encoded bits before rate matching, and it has the same receiver complexity as 5G RM codes and shares the same decoder HW between 5G and 6G.\nObservation 11: The extended RM code with mother code length 64 provides up to 0.5 dB performance gain over NR RM code for E <= 128. Additional 0.2 dB gain may be achieved by extending the mother code length of RM from 64 to 128."
+    },
+    {
+      "claim": "Qualcomm reports known-bit payload loss and sensitivity to missed last DCI, compared with nested RM.",
+      "tdoc_id": "R1-2610824",
+      "passage": "Observation 14: For HARQ-ACK codebook with known bits (e.g., in Type-1 HARQ-ACK codebook) as identified in [32], the performance of enhanced PC-Polar codes in [33] and [34] are very sensitive to the position of the actual information bits. Compared to 5G RM and enhanced RM codes, performance loss of more than 2.5 dB is observed for certain HARQ-ACK payload.\nObservation 15: NR NM code and the enhanced RM codes are robust against missing last DCI at the UE due to nested code structure. The (enhanced) PC-Polar code (and its variants) is sensitive to missing DCI on the UE side, resulting in increased BLER and NACK to ACK error rate and increased false alarm rate compared to 5G NR RM code and enhanced RM codes. \nWe have the following proposals:"
+    },
+    {
+      "claim": "ZTE moderator records Huawei and Qualcomm disagreement over known-bit and missed-DCI scenarios.",
+      "tdoc_id": "R1-2610967",
+      "passage": "Other aspects:\nQualcomm R1-2610824 observed up to 2.5 dB loss for enhanced PC-Polar designs when known bits are present in the UCI payload (e.g. for Type-1 HARQ-ACK codebook). Meanwhile, 2 sources (Huawei R1-2610862, ZTE R1-2609795) observed enhanced PC-Polar code with additional pre-freezing bits still maintains a stable performance gain in typical scenarios. 1 source (Huawei R1-2610862) observed enhanced PC-Polar can provide a gain of up to 0.53 dB over 5G RM code.\nQualcomm R1-2610824 identified enhanced PC polar is sensitive to possible payload-length/codebook size mismatch between gNB and UE due to a missed DCI from the UE. Meanwhile, 1 source (Huawei R1-2610862) observed the potential benefit of RM codes in the “missing last DCI” event is only available under a restricted set of conditions and with very low occurrence probability."
+    },
+    {
+      "claim": "Moderator lists higher-rate Golay gains reported by companies.",
+      "tdoc_id": "R1-2610967",
+      "passage": "Option S5 (Golay-based code)\nPerformance\n2 sources (Qualcomm R1-2610824, NEC R1-2609809) observed performance gain of Golay-based code at high-code-rate region.\nQualcomm R1-2610824 observed at BLER=0.01 and K=3~11, performance gain is about 0.1~1.0 dB for E=12, 0.2~0.6 dB for E=16, 0.1~0.4 dB for E=20/24 and 0.2~0.3 dB for E=32.\nNEC R1-2609809 observed with ideal channel estimation, the performance gain is 0.21~0.43 dB (K=3) and 0.09~0.28 dB (K=4) at E≥30; with DMRS-based channel estimation, the performance gain is 0.29/0.17 dB for K=3/4, for K≥5, the performance gain is -0.07~0.11 dB.\nNokia R1-2610901 observed Golay-based code doesn’t provide gains over 5G RM code with interleaver even with the maximum mother code length of 32."
+    },
+    {
+      "claim": "Moderator attributes a greater-than-tenfold decoding complexity observation to Nokia for some values of K.",
+      "tdoc_id": "R1-2610967",
+      "passage": "Nokia R1-2610901 observed Golay-based code may increase the decoding complexity more than 10 times for some values of K when compared to the FHT-based decoding,"
+    },
+    {
+      "claim": "August RAN1 liaison requests revisiting coherence errors and models for codebook evaluation.",
+      "tdoc_id": "R1-2606899",
+      "passage": "RAN1 are currently using the coherent UL MIMO requirements in TS38.101-1/2 as baselines for evaluations including coherence imperfections. RAN1 would like to know if the amplitude/phase errors in these requirements will be revisited for 6G, especially for devices that support more than two port UL MIMO transmission. \nRAN1 have not so far agreed to models of coherence imperfections for codebook evaluations, and so such models are determined by each company. Therefore, while RAN1 can continue investigations, RAN1 would welcome suggestions on amplitude/phase error modeling for 6G UEs so that these may be used to refine RAN1’s evaluations."
+    },
+    {
+      "claim": "Apple reproduces October RAN4 baseline and approved liaison for existing requirements up to four ports.",
+      "tdoc_id": "R4-2630078",
+      "passage": "At RAN4#120bis, Issue 3-5-1 of the Way Forward [2] agreed:\nTaking existing NR requirements for up to 4-Tx ports as starting points, including relevant side conditions.\nIt is not precluded to further optimise UL-MIMO requirements pending further study; at least the following aspects can be considered: cross-WG impact, network-assistant method, multiple coherent UL transmission accuracy levels.\nReply LS R4-2621640 [3] was approved and sent to RAN1, informing RAN1 of the above and requesting RAN1 feedback on whether there is motivation to update the existing NR requirements in 6G.\nIn the previous Apple contribution R4-2620022 [4], we proposed to reuse the TS 38.101-1 §6.4D.4 [5] construction (a bounded residual at the antenna connector per port pair, under defined validity side conditions) as the specification template for 6G, and to preserve the current residual values pending a RAN1 justification and multi-vendor UE feasibility."
+    },
+    {
+      "claim": "Apple explains SRS-to-PUSCH stability and purpose of coherent combining.",
+      "tdoc_id": "R4-2630078",
+      "passage": "Coherent UL MIMO exists to deliver beamforming or multi-layer gain by coherently combining signals across multiple UE Tx chains. The TS 38.101-1 §6.4D.4 bound governs the UE’s amplitude/phase stability between the SRS reference instant and the subsequent PUSCH so that the TPMI the gNB selects from SRS still delivers its intended beamforming at PUSCH time. The SLS results in clause 2 show that this cost is modest at the current ±4 dB / ±40° bound. To decide where a tighter residual or an extended applicability would actually be worthwhile, two reference cases are useful: UL Full-Power Transmission (clause 3.1), which already uses coherent-combining TPMIs with no coherence requirement; and codebook-based coherent UL MIMO at rank 2 (clause 3.2), the current §6.4D.4 scope, against which coherent rank-1 2-port transmission can be positioned."
+    },
+    {
+      "claim": "Apple states evaluation scenario, uniform drift and exclusion of channel aging.",
+      "tdoc_id": "R4-2630078",
+      "passage": "The evaluation is based on the 3GPP baseline Dense Urban UMa scenario (TR 38.901) at 4 GHz TDD with a 4-Tx handheld UE and codebook-based PUSCH. The reported UPT penalty reflects UE-chain-drift between SRS and PUSCH only — channel aging between SRS and PUSCH is not modelled, so the figure is a floor on real-world SRS-to-PUSCH staleness. The §6.4D.4 bound is a deterministic limit with no probability distribution specified; a uniform distribution over the net SRS-to-PUSCH per-pair drift (maximum-entropy choice under the TR 38.903 [7] measurement-uncertainty convention) is used as the specification-faithful default."
+    },
+    {
+      "claim": "Apple reports penalties and tightening gains and proposes meaningful coherent-to-noncoherent comparison before tightening.",
+      "tdoc_id": "R4-2630078",
+      "passage": "Observation 1: At the TS 38.101-1 §6.4D.4 reference level (±4 dB / ±40° net SRS-to-PUSCH per-pair drift, uniform), the coherence-error cost under the worst-case-but-compliant model is modest: mean UPT penalty approximately 1.7–2.4 % for codebook arms and 3.0–3.7 % for the Ideal CSI upper bound; 5th-percentile UPT penalty approximately 1.4–4.1 % for codebook arms and 4.5–8.5 % for Ideal CSI, averaged over loads 1–5 UEs per cell and across the two handheld UE antenna models.\nObservation 2: Tightening the coherence envelope from ±4 dB / ±40° to ±2 dB / ±20° recovers approximately 1–2 % mean UPT and 2–4 % 5th-percentile UPT. Further tightening to ±1 dB / ±10° offers negligible additional gain within the simulation noise floor.\nObservation 3: The gain of a candidate codebook over the NR Rel-15 4-Tx baseline is largely insensitive to the coherence-error level over OFF / ±1 / ±2 / ±4 dB. The dominant performance lever is codebook design (RAN1 scope), not RAN4 residual-value tightening.\nA framing point about the comparison in Figure 1 bears on how the residual value should be set. The gain delta between arms (NR Rel-15 vs. candidate codebook vs. Ideal CSI) is reported at the same coherence-error level for each arm — this tells us how much codebook design matters, but it does not by itself motivate a residual value. \"Same scheme with less error outperforms the same scheme with more error\" is tautological; it holds regardless of whether the resulting throughput is useful. The useful threshold for setting the residual value is instead the gain of coherent-UL-MIMO (any codebook, under the proposed residual) over the non-coherent codebook subset, i.e., SRS-selected TPMIs that do not rely on inter-port coherence (antenna-selection TPMIs, including ULFPTx-mode TPMIs that distribute power without combining). When that gain shrinks, the UE can declare non-coherent and fall back to the restricted codebook with no system-level loss, and the coherent transmission scheme loses its reason to exist at the proposed bound. The current SLS does not include a non-coherent baseline; this is identified as a follow-up SLS input and as an ask on the RAN1 side.\n2.3\tProposals\nProposal 1: For 6G coherent UL MIMO, RAN4 preserves the TS 38.101-1 §6.4D.4 residual values of ±4 dB amplitude and ±40° phase as the baseline for up to 4-Tx ports.\nProposal 2: Any change to the residual values is gated on:\nA RAN1 codebook-performance justification demonstrating meaningful system gain of coherent-UL-MIMO (under the proposed residual) over the non-coherent codebook subset in which the SRS-selected TPMI does not rely on inter-port coherence; the comparison \"same coherent scheme with less error vs more error\" alone is not a sufficient criterion.\nMulti-vendor UE feasibility feedback showing achievability of the proposed residual across representative 4-Tx implementations and across all rank and port-count combinations where SRS-derived coherent precoding is used in 6G."
+    },
+    {
+      "claim": "Apple proposes deferring 8-Tx residual and measurement method.",
+      "tdoc_id": "R4-2630078",
+      "passage": "Proposal 6: Scope the current Issue 3-5-1 agreement explicitly to up to 4-Tx ports. For 8-Tx, defer both the residual value and the conformance measurement-method definition to RAN4#122 or later, pending UE-vendor feasibility input and coordination with RAN5 on the measurement-method extension."
+    },
+    {
+      "claim": "Samsung explains why separate Tx and Rx calibration can leave cross-chain mismatch.",
+      "tdoc_id": "R4-2630268",
+      "passage": "Observation 6: Calibrating Tx-Tx and Rx-Rx separately is equivalent to Tx vs Rx calibration when there are no residual errors after Tx and Rx calibrations; however, when realistic residual calibration errors exist, calibrating Tx-Tx and Rx-Rx separately cannot achieve the required calibration of the phase/amplitude between Tx and Rx."
+    },
+    {
+      "claim": "Samsung describes the three reciprocity schemes and why SRS reference misses the Rx-to-Tx error.",
+      "tdoc_id": "R4-2630268",
+      "passage": "Distinguishing Tx coherency from Tx/Rx reciprocity\nFor a reciprocity-based PUSCH scheme, two relationships are relevant. First, the relative receive-path responses present during DL channel acquisition must correspond sufficiently closely to the relative transmit-path responses used for UL precoding. Second, the transmit paths must maintain sufficient coherency during the subsequent UL procedure. Satisfying the second condition does not establish the first.\nFor example, a UE may maintain stable relative Tx responses between SRS and PUSCH while having a fixed port-dependent Tx/Rx mismatch. A check referenced only to SRS can observe the Tx stability while missing the mismatch that affected the DL-derived UL precoder.\nObservation 8: PUSCH transmission based on DL/UL reciprocity relies not only on inter-Tx coherency but also on per-antenna DL/UL reciprocity.\nObservation 9: Reciprocity-based PUSCH transmission leverages DL CSI-RS measurements to derive UL CSI.\nTS 38.101-1 clause 6.4D.4 uses the last transmitted SRS as the starting reference for its measurement window. That starting point is appropriate for the existing inter-Tx coherency measurement, but is not applicable as the starting point for testing reciprocity-based PUSCH transmission. It excludes the receive-path reference established during CSI-RS acquisition and the subsequent DL-to-UL relationship on which the precoder depends.\nObservation 10: Existing UL coherent MIMO requirements as specified in TS 38.101-1 6.4D.4 utilizes SRS as the reference starting point of the measurement window, which is not applicable to reciprocity-based PUSCH transmission.\nCSI-RS-based measurement window\nAll three candidate schemes in the RAN1 LS [4] start with CSI-RS-based DL channel estimation by the UE. They differ in how the acquired DL channel information is subsequently used to determine the UL precoder:\n1. Scheme 1: Following CSI-RS-based DL channel estimation, the UE calculates the UL precoder and transmits precoded SRS. The network then indicates UE precoder information to schedule PUSCH.\n2. Scheme 2: Following CSI-RS-based DL channel estimation, the UE reports channel information to the network, and the network selects an UL precoder to schedule the UE.\n3. Scheme 3: Following CSI-RS-based DL channel estimation, the UE reports channel information to the network and/or transmits SRS. The network indicates information on the desired UL precoder, and the UE calculates or selects the precoder.\nTherefore, regardless of whether the UL precoder is calculated by the UE, selected by the network, or determined through interaction between the UE and the network, the common starting point is the UE's DL channel estimation based on CSI-RS. The receive-path responses during that CSI-RS acquisition form the basis for the subsequent derivation and application of the UL precoder. The DL/UL reciprocity relationship must consequently be maintained from CSI-RS reception through the associated PUSCH transmission."
+    },
+    {
+      "claim": "Samsung proposes last CSI-RS as test reference.",
+      "tdoc_id": "R4-2630268",
+      "passage": "Proposal 4: RAN4 to adopt utilizing the last CSI-RS as the starting point of the measurement window for testing DL/UL reciprocity accuracy."
+    },
+    {
+      "claim": "vivo requests target amplitude/phase distributions and cannot quantify calibration errors yet.",
+      "tdoc_id": "R4-2631020",
+      "passage": "Observation 1: For calibration error model, it is hard to provide specific values for evaluation at current stage, and RAN4 can only provide the feedback on the factors impacting the calibration.\nBased on our experience in UL coherent MIMO design, at least the following three aspects shall be considered.\n Impact of PA/LNA status\nFrom Tx side, one of the main contributors to the phase and amplitude variation is the PA. When the Tx power is different, the PA operates in the different status, e.g. supply voltage, gain mode, which leads to different AM-PM effect. Similar problem also happens to LNA, and the phase could change with the gain. The Tx and Rx should be modelled separately.\nUneven frequency domain response of RF components\nCurrent model actually assumes the error response is flat over the frequency but in the real world it is not the case. All the RF components cannot behave ideally flat at frequency domain and the amplitude and phase will change with frequency which should not be ignored in the model. \nImperfect isolation between antennas\nIn current model, the error is strictly defined as diagonal matrices. From RF perspective, this is equivalent to assuming an infinitely large isolation between the antenna ports. This ignores the off-diagonal leakage components, which can lead to an overestimation of the orthogonality of the calibration. \nRAN4 should provide these aspects in the reply LS to show the impact of hardware for calibration.\nProposal 1: For question 1 of calibration error model, RAN4 feedback shall include following aspects which shall be considered in the model\nPhase and amplitude error between Tx and Rx would change when PA or LNA gain changes, the error model should be separated for Tx and Rx\nPhase and amplitude of Tx and Rx are not flat within the wide channel bandwidth\nThe imperfect isolation between antennas would introduce additional phase and amplitude error\nAs for the question 2, the feasibility study from hardware perspective should be based on clear target amplitude and phase error, which depends on when this feature can bring enough gain and should subject to RAN1 evaluation. However, the target amplitude and phase error should be practical considering hardware implementation, complexity and cost against potential gain. Additionally, the calibration behaviour is also important for confirmation of feasibility, e.g., calibration time, duration for maintaining the calibration, etc, and all these are related to RAN1 design.\nObservation 2: The feasibility study requires a well-defined target amplitude and phase error, as well as the corresponding calibration behaviour, which in turn depend on the detailed design and performance gain evaluation in RAN1.\nBased on analysis above, we prefer to ask RAN1 to clarify the detailed assumptions for feasibility study to avoid unfocused discussions in RAN4. \nProposal 2: For question 2 of feasibility study, RAN4 asks RAN1 to clarify the target amplitude and phase difference that yield enough gain for this feature, including the distribution of amplitude and phase difference assumed in the evaluation.\nA draft wording for LS is proposed in the Annex."
+    },
+    {
+      "claim": "Samsung identifies dynamic power, thermal and test-experience limitations and requests concrete target accuracy.",
+      "tdoc_id": "R4-2630268",
+      "passage": "Target accuracy required for feasibility assessment\nEvaluating whether UE-side DL/UL reciprocity is \"feasible\" cannot be conducted without a concrete target accuracy. Feasibility is intrinsically coupled to the required tolerance:\nIf the required target error is loose, it might be achievable under static laboratory conditions;\nIf the required target error is stringent (e.g., small phase error and tight amplitude tolerance), it is practically unfeasible for handheld devices given dynamic power control (AM-PM distortion), localized thermal dissipation, and lack of dedicated calibration transceivers.\nWithout clear target values for amplitude error () and phase error () from RAN1 sensitivity checks – which indicate the threshold required to achieve a meaningful throughput gain over codebook-based PUSCH - it is challenging for RAN4 to evaluate or confirm the feasibility of DL/UL reciprocity at the UE side.\nObservation 7: Without clear target values for amplitude error () and phase error (), it is challenging for RAN4 to evaluate or confirm the feasibility of DL/UL reciprocity at the UE side.\nBased on the above observations, RAN4 should formulate a cautious and constructive reply to the RAN1 LS.\nProposal 3: RAN4 to reply to the RAN1 LS stating that at the current stage, RAN4 is unable to provide an assessment on the quality and pertinent details of UE-side DL/UL reciprocity calibration without clear target X2/Y2 values, especially given the absence of implementation experience and specific RAN4 test case on the DL/UL reciprocity-based non-codebook-based UL transmission in NR."
+    },
+    {
+      "claim": "Apple proposes a uniform +/-4 dB and +/-40 degree drift model.",
+      "tdoc_id": "R4-2630078",
+      "passage": "Proposal 5: RAN4 recommends to RAN1, as a baseline amplitude/phase error model for 6G codebook evaluations, a uniform distribution on the ±4 dB / ±40° net SRS-to-PUSCH per-pair drift, consistent with TS 38.101-1 §6.4D.4 and the TR 38.903 measurement-uncertainty convention. Companies are not precluded from reporting additional error-size points (e.g., ±2 dB / ±20°) to inform the multi-stage accuracy discussion."
+    },
+    {
+      "claim": "Ericsson states urban-macro scenario and DL ACIR ~26 dB at fifth-percentile degradation criterion.",
+      "tdoc_id": "R4-2631688",
+      "passage": "The simulation assumptions for co-existence have been highlighted below - -\nChannel BW\nDL – 400 MHz for BS with a single UE receiver of 200 MHz\nUL - two UEs are scheduled each of 200 MHz to a BS receiver of 400 MHz\nTN UE\nOmnidirectional UE with 0 dBi gain and no BF\n100% aggressor UE is PC2 and 100% victim UE is PC3\nUE NF is 13 dB\nTN BS\n52 dBm Tx power for 400 MHz channel BW\nBS vertical/ horizontal steering range is not considered\nFull array BF gain is assumed when two UEs are scheduled simultaneously\nUL SNR target\nSingle UL SNR target – 15 dB, 18 dB and 22 dB\nTwo tier UL SNR target – (22 dB, 15 dB) with a 70:30 split respectively\n\nUE indoor ratio for UMa – 20%\n\n2.1\tTN DL UMa scenario\nFigure 2.1-1 illustrates the SINR distribution including adjacent channel interference in DL-to-DL scenario.\nFigure 2.1-1 DL SINR including ACI on victim network\nFigure 2.1-2 illustrates the 5%tile throughput loss vs ACIR for the DL-to-DL scenario. It can be observed from the simulations that DL ACIR is ~26 dB at the 5% degradation criteria. \nFigure 2.1-2 5%tile throughput loss vs ACIR\nIn DL-to-DL simulations, the ACIR observed at 5% degradation is ~26 dB."
+    },
+    {
+      "claim": "Ericsson explains target SNR and maximum-power fraction, evaluates 70:30 split and uniform 18 dB.",
+      "tdoc_id": "R4-2631689",
+      "passage": "The UL SNR target has been the highlight, which has remained controversial since few meetings. This is an important parameter as it controls the % of High power UEs that will be transmitting at max Tx power at the cell-edge conditions. Therefore, any update to the UL SNR target should be well thought of as it directly impacts the BS Rx in-band blocking requirements among other things. We acknowledge that with the decision to support higher order modulation up to 256 QAM and focus on UL enhancements, a higher SNR target than 15 dB should be considered. In our previous contribution [4], we investigated and presented evaluations with a 2-tier SNR target – 15 dB and 22 dB for PC2 UE, based on the proposals in [5]. The findings were then compared against a 1-tier UL SNR target of 18 dB as a compromised value. Our findings were well received by the companies in previous RAN4 meeting, and we have provided further investigations into the same proposal.\nIn Figure 2.1-1 below, we have provided the spatial distribution for the 2-tier approach across the 19-site TN deployment. There are two ways for the implementation – either to have an agreement on CLxile value or on % split for the UEs. The HPUEs are classified into two groups based on their coupling loss, with 70% UEs (blue marker) assigned an UL SNR target of 22 dB and the remaining 30% (red marker) assigned an UL SNR target of 15 dB. We have carefully chosen a CLxile value of 91 dB, which for the evaluated deployment corresponds to approximately 70:30 split of the UE population. \nFigure 2.1-1 UE distribution visualization for a 2-tier SNR target\nFigure 2.1-2 compares the UL SINR distribution for the different UL SNR target configurations. The evaluated configurations – 1-tier SNR targets of 15, 18 and 22 dB separately and 2-tier SNR targets of (22 dB, 15 dB) with a 70:30 UE split respectively. The differences can be seen in the higher %tiles with the 2-tier exhibiting a transition at the assumed split of 70:30 reflecting the different SNR targets assigned to the two UE groups. \nFigure 2.1-2 UL SINR under different SNR target configurations\nNow through Figure 2.1-3, we compare the UL Tx power distribution for different SNR target configurations. Increasing the SNR target shifts the Tx power distribution towards higher power levels, resulting a large % of HPUEs transmitting at their maximum power. If we look at the dashed grey line representing the 2-tier model, it converges to the red solid baseline model of 1-tier SNR target of 18 dB. This indicates both approaches result in a comparable % of HPUEs transmitting at maximum Tx power under their respective channel conditions. \nFigure 2.1-3 UL Tx power under different SNR target configurations"
+    },
+    {
+      "claim": "Ericsson reports ACIR differences for alternative power-control models.",
+      "tdoc_id": "R4-2631688",
+      "passage": "In UL-to-UL simulations, when increasing the SNR target in 1-tier UL power control from 15 dB to 22 dB, the difference in ACIR at 5% degradation criteria is ~1.5 dB.\nIn UL-to-UL simulations, when looking at 1-tier 18 dB SNR target and 2-tier (22 dB, 15 dB) with a 70:30 split respectively, the difference in ACIR at 5% is less than 1 dB."
+    },
+    {
+      "claim": "MediaTek, Verizon and Vodafone report collocation analysis and proposed comparisons.",
+      "tdoc_id": "R4-2631892",
+      "passage": "2.2\tInitial ACIR analysis for collocated vs non-collocated scenarios\nMediaTek performed system level coexistence simulations for Urban Macro case to compare “fully” collocated deployments vs “fully” non-collocated deployments. The assumptions reused those performed until Rel-17 (based on 3GPP TR 36.942 coexistence modelling, also with AAS modelled). The results suggest that, at least for FR1 refarming bands around 2GHz in Urban Macro environment, if two adjacent operators are sharing the same sites within an area, an ACLR relaxation of at least 3dB could be acceptable. \nFigure 1: ACIR for coordinated vs uncoordinated ~2GHz deployments\nFor 7GHz, the initial results from MediaTek in [1] based on latest 7GHz assumptions suggest that the difference between collocated and non-collocated becomes smaller (2dB or less), but also overall ACIR impact in those results is smaller.\nMediaTek also performed some PA modelling that suggests that a 3dB ACLR relaxation may enable ~1dB increase in UE Tx output power at full RB allocation vs a reference (30dB) ACLR. As the results were for fully collocated, this would suggest that, to get the gains, a contiguous geographical area of sites would likely need to be collocated between operators. The analysis assumes sectors are fully aligned for both operators. It may be reasonable to also consider the case where sectors are not always 100% aligned.\nObservation 3: Initial analysis suggests that UE ACLR relaxation enabling maximum UE Tx power increase of ~1dB for “outer RB” allocations could be feasible if operators deploying adjacent channels share Base Station sites across a contiguous geographical area. This analysis assumes site sectors are fully aligned. Non-fully aligned sectors from each operator on same sites should also be analysed.\nGiven that improving UL performance and cell edge performance are key objectives of the 6G study, we believe it to be quite reasonable to request RAN4 to spend some time evaluating this.\nProposal 1: RAN4 to agree to evaluate whether a lower ACIR is exhibited in the case where operators of adjacent channels engage in passive site sharing or network sharing within a contiguous area (considering both 2GHz and 7GHz deployment scenarios) vs the same scenario with the nominal 100% grid shift. Fully aligned and not fully aligned sectors between operators should both be part of the analysis."
+    },
+    {
+      "claim": "Joint contribution sets out conditional network indication, coordination, emission mask and MPR next steps.",
+      "tdoc_id": "R4-2631892",
+      "passage": "2.3\tOther later considerations\nThe following would be subsequent steps:\nA software mechanism for the network to inform the UE that the emissions may be relaxed (in same way as is being discussed in the UE Tx RF email thread) would need to be discussed. The involved operators would be responsible to mutually agree with each other on the conditions where to configure the relaxation, possible with local regulatory endorsement of its application. Note that such relaxation could optionally be restricted to UEs that really can take advantage of it, such as UEs with largest coupling loss requiring max power transmissions.\nOnce the ACIR analysis is performed and feasibility of UE ACLR relaxation in such collocated scenario is understood, it would be useful to conclude on whether SEM would still limit UL performance, and whether selective SEM relaxation could be beneficial in such a scenario.\nFinally, RAN4 would need to agree on a reduced MPR requirement when the more relaxed ACLR (and possibly SEM) is signalled/configured by the network.\nObservation 4: Subsequent RAN4 steps, if coexistence analysis proves that ACLR relaxation is feasible in such site sharing scenarios, would be:\nA software mechanism for the co-sited operator networks to inform the UE that relaxed emissions apply. Possibly could be enabled on per UE basis or based on certain UE conditions.\nVerifying whether SEM relaxation would also be needed in such case to get the full gains.\nAgreeing on more stringent MPR requirements for the case where the relaxation is configured/signalled."
+    },
+    {
+      "claim": "Ericsson explains power-control target impact on high-power device transmission and receiver blocking.",
+      "tdoc_id": "R4-2631689",
+      "passage": "The UL SNR target has been the highlight, which has remained controversial since few meetings. This is an important parameter as it controls the % of High power UEs that will be transmitting at max Tx power at the cell-edge conditions. Therefore, any update to the UL SNR target should be well thought of as it directly impacts the BS Rx in-band blocking requirements among other things. We acknowledge that with the decision to support higher order modulation up to 256 QAM and focus on UL enhancements, a higher SNR target than 15 dB should be considered. In our previous contribution [4], we investigated and presented evaluations with a 2-tier SNR target – 15 dB and 22 dB for PC2 UE, based on the proposals in [5]. The findings were then compared against a 1-tier UL SNR target of 18 dB as a compromised value. Our findings were well received by the companies in previous RAN4 meeting, and we have provided further investigations into the same proposal."
+    },
+    {
+      "claim": "Ericsson asks for maximum prediction window chosen with achievable accuracy before observation window and accuracy parameters.",
+      "tdoc_id": "R4-2631479",
+      "passage": "Observation 1:\tAchieving the legacy measurement accuracy becomes very challenging as the prediction window increases.\nObservation 2:\tRAN2 has introduced UE capabilities for temporal Case A, temporal Case B, and frequency-domain prediction, with FR1/FR2 differentiation but without FDD/TDD differentiation.\nObservation 3:\tFor temporal domain prediction, the predicted RSRP values of Cell 1 and Cell 2 for relative accuracy requirement may correspond to different future time instances, according to UE capability and measurement object scheduling.\nObservation 4:\tThe current RAN4 assumption on the relative accuracy of inter-frequency prediction implies UE needs to predict RSRP values of two neighbor cells on different frequencies.\nProposals:\nProposal 1:\tRAN4 should first decide the maximum PW length supported by the temporal domain Case A requirements in Rel-20, considering the achievable prediction accuracy. The corresponding OW length and X should then be defined based on the supported maximum PW and the required prediction accuracy."
+    },
+    {
+      "claim": "Apple asks whether temporal prediction window length should condition accuracy and reproduces RAN2 candidate values.",
+      "tdoc_id": "R4-2630500",
+      "passage": "Proposal 7: RAN4 to further discuss whether the PW length should be a side condition for the accuracy requirements of temporal domain prediction case A, considering the candidate PW length values agreed by RAN2 (n × SMTC period, n ≥ 1, up to 5120 ms), and provide feedback to RAN2."
+    },
+    {
+      "claim": "Apple proposes counting performance-monitoring layers and excluding fallback-only layers until fallback.",
+      "tdoc_id": "R4-2630500",
+      "passage": "Proposal 2: For inter-frequency prediction, RAN4 to include performance monitoring frequency layers in the within-gap CSSF calculation, counted in the gaps where they satisfy the applicable legacy candidate conditions, including when only the Pre-MG is configured.\nProposal 3: For inter-frequency prediction, RAN4 to exclude the measurement objects indicated as MO_P and configured solely for UE autonomous fallback from the CSSF calculation until fallback takes effect, and to count them according to the legacy CSSF rules after fallback:\n     - fallback takes effect upon the fallback trigger agreed by RAN2, i.e. the lower-layer confirmation of successful transmission of the UE message that triggers fallback;\n     - during the measurement period in which fallback occurs, the CSSF of the other impacted measurement objects is based on the longer delay before or after fallback, and the existing rules for a Pre-MG status change apply."
+    },
+    {
+      "claim": "Apple proposes five-ms preconfigured-gap change tied to lower-layer confirmation.",
+      "tdoc_id": "R4-2630500",
+      "passage": "Proposal 6: For a Pre-MG status change caused by UE autonomous fallback for inter-frequency prediction, the UE shall be able to finish Pre-MG activation/deactivation within 5 ms after the fallback trigger agreed by RAN2 (the lower-layer confirmation of successful transmission of the UE message that triggers fallback), and the new Pre-MG status takes effect from the first complete MG occasion after the delay, reusing the existing rule when the end of the delay is within a gap occasion."
+    },
+    {
+      "claim": "Ericsson proposes performance-monitoring count and fallback-only exclusion until fallback.",
+      "tdoc_id": "R4-2631479",
+      "passage": "Proposal 4:\tFor a non-identified input cell, frequency layers measured for performance monitoring should be counted in CSSF.\nProposal 5:\tFor a non-identified input cell, frequency layers configured only for autonomous fallback should not be counted before fallback."
+    },
+    {
+      "claim": "Ericsson proposes five-ms gap activation/deactivation after successful lower-layer confirmation processing.",
+      "tdoc_id": "R4-2631479",
+      "passage": "Proposal 11:\tIf autonomous fallback for inter-frequency prediction results in a Pre-MG status change, the UE shall complete Pre-MG activation/deactivation within 5 ms after the processing delay for UE confirmation of successful lower-layer transmission of the inapplicability indication."
+    },
+    {
+      "claim": "Huawei proposes accounting for both PM and fallback layers and five-ms activation after fallback or monitoring.",
+      "tdoc_id": "R4-2631166",
+      "passage": "Proposal 3: If R17 pre-configured gap is considered, there is no legacy MG, then the CSSF shall consider the PM frequency layer and fallback frequency layer.\nProposal 4: If R18 concurrent gap is considered (one is legacy gap, the other one is preconfigured gap), CSSF for legacy gap considers the legacy inter-frequency layers, and the CSSF for configured gap considers the PM frequency layer and fallback frequency layer.\nFor multiple frequency layers as candidate input case, the measurement delay of the input cell is defined based on the largest measurement delay among all the candidate MOs. We suggest not to specify test case for multiple frequency layers as input.\nProposal 5: Only test Case 1 (One MO_P is predicted based on one MO).\nActivation of pre-configured MG\nAs per the latest  RAN2 agreement, as both fallback and PM can trigger pre-configured gap, add new bullets in the triggering conditions of the activation of pre-configured MG in 38.133 cl.9.1.7.3.1.\nProposal 6: Add new bullets including PM and fallback in the triggering conditions of the activation of pre-configured MG in 38.133 cl.9.1.7.3.1.\nSimilarly when fallback operation or performance monitoring occurs, the preconfigured MG is to be activated. We think the legacy activation delay is to be reused, i.e., UE shall be able to finish pre-configured measurement gap activation within 5 ms.\nProposal 7: UE shall be able to finish pre-configured measurement gap activation within 5 ms after fallback operation or performance monitoring occurs.\nImpact on HO/SCell related requirements and scheduling restrictions\nOne remaining open issue is whether predicted result to be considered as part of the known cell condition for frequency prediction.\nOne of the key objectives of performing neighbor cell measurement is for handover. Regardless of whether the RSRP results comes from actual measurement or prediction, we think it can be regarded as part of known cell determinations in handover."
+    },
+    {
+      "claim": "Huawei proposes predicted power as part of known-cell determination.",
+      "tdoc_id": "R4-2631166",
+      "passage": "Proposal 8: Regardless of whether the RSRP results comes from actual measurement or prediction, it can be regarded as part of known cell determinations in handover."
+    },
+    {
+      "claim": "Ericsson proposes retaining legacy known-cell and handover criteria.",
+      "tdoc_id": "R4-2631479",
+      "passage": "Proposal 8:\tRAN4 should not consider a target cell as a known cell based on a frequency-domain prediction report. The legacy known-cell condition and HO delay requirements should be reused."
+    },
+    {
+      "claim": "Apple identifies lack of ground truth for undetectable predicted cells.",
+      "tdoc_id": "R4-2630500",
+      "passage": "Observation 9: The RSRP difference agreed by RAN2 for inter-frequency prediction requires a ground truth result, and the TS 38.133 measurement requirements apply only to a detectable cell. No ground truth result is available for a predicted cell that is not detectable during the monitoring window."
+    },
+    {
+      "claim": "Apple requests discussion on undetectable cells during performance monitoring.",
+      "tdoc_id": "R4-2630500",
+      "passage": "Proposal 9: RAN4 to discuss how a predicted cell that is not detectable during the monitoring window is taken into account in any performance monitoring requirements for inter-frequency prediction, and to inform RAN2 if needed."
+    },
+    {
+      "claim": "Huawei argues test equipment cannot know exact sample timing and count and proposes device-reported ground truth conditionally.",
+      "tdoc_id": "R4-2631166",
+      "passage": "Proposal 9: If the ground truth in FR1 is defined based on the TE transmitted or reception power (Alter 1), the following aspects are obstacles:\nThe specific position in time domain of UE obtaining a L3 predicted result is unknown to TE.\nThe number of L1 measurement samples is unknown to TE.\nAlt 2: Ground truth for FR1 will be based on the reported measurement value under certain conditions \nIn general, no big obstacles are observed if the ground truth for FR1 is defined based on UE reported value (Alt 2). One tricky point is that UE may cheat, as UE also know its reported value. The cheating issue is in parallel under discussion in R19 AI interface beam management test. We can wait more progress on R19 AI interface beam management\nProposal 10: The ground truth in FR1 can be defined based on the reported measurement value under certain conditions.\nhow to avoid UE cheating can wait the progress in R19 AI interface beam management test."
+    },
+    {
+      "claim": "Ericsson favors test-equipment set ground truth and safeguards if using UE reports.",
+      "tdoc_id": "R4-2631479",
+      "passage": "Proposal 12:\tFor AI/ML-based mobility in FR1, RAN4 should use the value set by the test equipment (TE) as ground-truth for predicted RRM measurements, following the Rel-15 non-AI/ML accuracy requirements.\nProposal 13:\tFor AI/ML-based mobility in FR1, if UE-reported measurements are used as ground truth, RAN4 should 1) discuss how to ensure that these measurements provide reliable ground truth; and 2) define the maximum allowed time difference between the ground-truth measurement and the corresponding prediction time."
+    },
+    {
+      "claim": "Apple proposes collecting same/independent RF-error and alternative Tx beam count results.",
+      "tdoc_id": "R4-2630499",
+      "passage": "Proposal 2: For inter-frequency prediction, RAN4 to collect simulation results for both Option 1 (same RF error value across frequencies) and Option 2 (independent RF error values across frequencies), and decide afterwards which option is used to define the requirements.\nProposal 3: For the Tx beam number assumption, RAN4 to collect simulation results for both Option 1 (1 Tx beam at 2 GHz and 4 GHz) and Option 2 (1 Tx beam at 2 GHz and 4 Tx beams at 4 GHz), and decide afterwards which option is used to define the requirements."
+    },
+    {
+      "claim": "RAN1 outgoing liaison records physical-layer completion, initial TAC and FAC ranges and FAC granularity, and RAN2 signaling dependency.",
+      "tdoc_id": "R1-2611085",
+      "passage": "RAN1 has completed its work on the physical layer aspects of the work item on GNSS-resilient NR NTN operation (NR_NTN_GNSS_resilient). During this work, several agreements were made that have a direct impact on the MAC layer, specifically concerning the contents of the MAC Random Access Response (RAR) and the definition of a new Frequency Adjustment Command (FAC).\nRAN1 would like to inform RAN2 of these agreements for their consideration and subsequent work on the MAC specifications. \nRAN1 Agreements:\nRAN1 has agreed on the following aspects which are relevant for the MAC RAR and MAC CE specifications.\nImpacts on MAC Random Access Response (RAR) / Msg2\nTiming Advance Command (TAC):\nAgreement:\nFor TA command in Msg2/RAR, RAN1 to consider the following enhancements: \nExtending TAC range, in order to address at least largest residual timing errors reported in TR 38.742.\nKeep the current TA granularity as the baseline assumption\nEither negative/positive TAC or mitigated via higher layer configured/predefined TA offset that UE applies for all transmissions\nIt is up to RAN2 to decide whether a new MAC RAR is needed to carry the TAC, or whether the current RAR structure can be reused with extensions.\nThe range/granularity values are discussed separately.\nNote: The indication of TAC and FAC (whether jointly or not) is discussed separately.\nAgreement:\nFor the Msg2 TAC range, confirm RAN1#126-bis WA) as the following:\nThe value range for TAC in Msg2 covers at least [-2903.8 µs … +2×2903.8 µs].\nFrequency Adjustment Command (FAC):\nAgreement:\nFor frequency adjustment command (FAC) support in Msg2/RAR, RAN1 is to consider the following aspects:\ndefining the FAC range to address at least the largest residual frequency errors reported in TR 38.742;\ndefining the FAC granularity;\nsupporting negative/positive FAC.\nIt is up to RAN2 to decide whether a new MAC RAR is needed to carry the FAC, or whether the current RAR structure can be reused with extensions.\nThe range/granularity values and the unit are discussed separately.\nThe indication of TAC and FAC (whether jointly or not) is discussed separately.\nAgreement:\nFAC granularity (applicable to both Msg2 and Connected Mode MAC CE) is SCS / 256.\nAgreement:\nThe RAN1#126-bis WA on range is confirmed with the following update:\nThe value range for FAC in kHz in RAR (msg2), is at least ±128.28 kHz for Ka/Ku-band, and ±15.44 kHz for S/L-band."
+    },
+    {
+      "claim": "RAN1 records relative FAC accumulation, connected command range and unresolved state handling on reference change.",
+      "tdoc_id": "R1-2611085",
+      "passage": "Frequency Adjustment in RRC_CONNECTED\nAgreement:\nThe Frequency Adjustment Command (FAC) in connected mode is indicated explicitly via a new MAC CE \nDetails of the MAC CE structure to be coordinated with RAN2.\nThe closed-loop frequency control utilizes an accumulative (relative) adjustment mechanism as the baseline.\nBaseline principle: The UE updates its closed-loop frequency adjustment state by adding the relative delta value indicated in the FAC MAC CE to its current state.\nFFS:\nThe range for the relative FAC in the MAC CE\nUE behavior regarding the accumulated FAC/TAC state upon a change in the open-loop pre-compensation reference or satellite handover (e.g., retain, rebase, or reset).\nAgreement:\nFAC granularity (applicable to both Msg2 and Connected Mode MAC CE) is SCS / 256.\nAgreement:\nThe value range for FAC in connected mode should cover: [-SCS/2 ..+SCS/2]\nThe SCS is as configured in active uplink BWP."
+    },
+    {
+      "claim": "Apple identifies timing continuity options and gradual adjustment times for a kilometer of satellite distance change.",
+      "tdoc_id": "R4-2630466",
+      "passage": "Observation #13: Whether a change of the position the UE uses steps the uplink timing depends on what the UE does with the accumulated N_TA. The timing steps if the UE keeps N_TA, and does not if the UE changes N_TA by the equal and opposite amount. RAN1 has not decided what the UE does with the accumulated TA and FAC state when the open-loop pre-compensation reference changes, for example retain, rebase or reset.\nObservation #14: Applying a timing step larger than Tq_NTN in one step is not allowed by the gradual timing adjustment rules. The other ways to handle the step either follow the rules (gradually), leave the timing unchanged (equal and opposite change of N_TA) or set it again from the random access response (RACH).\nObservation #15: The reference timing of the gradual timing adjustment requirement (TS 38.133 clause 7.1C.2.1) contains N_TA,adj^UE, and the limits on the adjustment step and rate exclude only a change of N_TA,adj^UE due to satellite position update and a change of N_TA,adj^common.\nObservation #16: For FR1-NTN with 15 kHz and 30 kHz uplink subcarrier spacing, each kilometre of change of the distance between the UE and the satellite changes N_TA,adj^UE by about 6.7 µs, and following it takes about 7.5 s at the maximum aggregate rate of Tq_NTN per 200 ms (about 0.9 µs per second), and up to five times longer at the minimum rate of Tp_NTN per second."
+    },
+    {
+      "claim": "Ericsson identifies need for device-estimated position-error bound in Scenario 2.",
+      "tdoc_id": "R4-2631116",
+      "passage": "Observation 1: Te_NTN for Scenario 2 is applicable only if the UE estimates/bounds its own position error X. The UE is the only entity with the inputs to do so (e.g., based on time since last fix, fix accuracy, own mobility owned by UE).\nObservation 2: A large timing jump, exceeding gradual autonomous adjustment (Tp,NTN/Tq,NTN), may happen in at least the following unlimited cases:\nCase 1: From the reference location to GNSS re-acquisition: In this case, the positioning error becomes smaller.\nCase 2: From the aging GNSS location to the reference location: In this case, the positioning error becomes bigger. It is unnecessary to immediately apply a ‘less accurate’ reference location.\nObservation 3: If the FA value/number exceeds the capability of a single FA operation, then the UE may need to apply a long RF setting time to complete the FA value/number provided by the FAC."
+    },
+    {
+      "claim": "Ericsson proposes unchanged gradual timing bounds and transition-case study.",
+      "tdoc_id": "R4-2631116",
+      "passage": "Proposal 6: For gradual transmit timing, Tp,NTN/Tq,NTN requirements are considered unchanged, either for Scenario 1 or Scenario 2.\nProposal 7: RAN4 to consider different UE behaviors for updating UL timing and UL timing adjustment in the following transition cases:\nCase 1: From the reference location to GNSS re-acquisition.\nCase 2: From the GNSS location (aging/last known GNSS location) to the reference location."
+    },
+    {
+      "claim": "Thales reproduces approved RAN4 testing assumptions and open FAC settling and phase-continuity options.",
+      "tdoc_id": "RP-262891",
+      "passage": "2.3.1.1 Decisions during RAN4#121\nRF Part (R4-2632758, Way Forward for [121][349] NR_NTN_GNSS_resilient, Approved)\nSub-topic description: Test configuration/Test conditions\nIssue 1-4-1: Discuss UE test configuration\nAgreement: \nNo GNSS-location shall be provided to UE when GNSS-resilient operation is tested, however, the necessary information required to enable the GNSS-resilient operation shall be provided to the UE.\nIssue 1-4-2: Channel model used for test configuration\nAgreement: Apply NGSO channel model defined in Rel-19 for verification of frequency error of GNSS-resilient NR NTN.\nSub-topic description: Information from RAN1\nIssue 2-1-3: FAC baseline principles from RAN1 - connected mode\nAgreement: With respect to the FAC in connected mode, RAN4 RF to consider the following baseline principles:\nThe closed-loop frequency control utilizes an accumulative (relative) adjustment mechanism as the baseline.\nThe UE updates its closed-loop frequency adjustment state by adding the relative delta value indicated in the FAC MAC CE to its current state.\nUE behaviour regarding the accumulated FAC/TAC state upon a change in the open-loop pre-compensation reference or satellite handover (e.g., retain, rebase, or reset).\nSub-topic description: Settling time\nIssue 2-5-1: Settling time capability\nIssue 2-5-2: Settling time value\nAgreement: 2 options for T_settle can be further considered:\nOption 1: Settling time is 8.93us for all bands and SCS’s. Derived as 1 symbol for 120 kHz SCS.\nOption 2: Not define T_settle, “frequency error requirement does not apply in the slot following FAC command”\nNote: The solution may depend on the FAC step size.\nSub-topic description: OCC and DMRS-bundling requirements\nIssue 2-6-1: New side condition\nAgreement: 2 Options can be further considered:\nOption 1: Define a new side condition for OCC and DMRS-bundling on phase continuity requirements applying only if no FAC application takes place during the measurement time window.\nOption 2: If FAC greater than 0.1 ppm, no need to keep phase continuity requirement."
+    },
+    {
+      "claim": "Thales records settling and phase-continuity alternatives conditional on frequency correction.",
+      "tdoc_id": "RP-262891",
+      "passage": "Issue 2-5-2: Settling time value\nAgreement: 2 options for T_settle can be further considered:\nOption 1: Settling time is 8.93us for all bands and SCS’s. Derived as 1 symbol for 120 kHz SCS.\nOption 2: Not define T_settle, “frequency error requirement does not apply in the slot following FAC command”\nNote: The solution may depend on the FAC step size.\nSub-topic description: OCC and DMRS-bundling requirements\nIssue 2-6-1: New side condition\nAgreement: 2 Options can be further considered:\nOption 1: Define a new side condition for OCC and DMRS-bundling on phase continuity requirements applying only if no FAC application takes place during the measurement time window.\nOption 2: If FAC greater than 0.1 ppm, no need to keep phase continuity requirement."
+    },
+    {
+      "claim": "Thales records unresolved initial timing error values; extracted tables have labels only.",
+      "tdoc_id": "RP-262891",
+      "passage": "Issue: Initial Transmit Timing Requirement for Scenario 1\nBackground:\n2/ \nIssue: Remove UE GNSS-positioning margin from Te_NTN. \nAgreement: Updated agreement with new aspects (as part of ad-hoc discussions):\nExact Te_NTN values for Scenario 1 to be further discussed.\nFollow RAN1 initial transmit timing equation to update RAN4 spec\nIssue 1-4-4: UE transmit timing for Satellite Access – Scenario 1\nWay Forward:\nOption1: For the reference point of the initial transmit timing requirement, update the equation to .\n is the additional higher-layer configured TA offset introduced by RAN1\nThe definition of the parameters in the equation need to be further aligned with RAN1\nOption 2:  (to be further aligned with equation defined in RAN1)\nNote: refer to the agreement in previous meetings.\nOption 3: Other option not precluded, according to RAN1 decision.\nIssue 1-4-5: GNSS-resilient Te_NTN for Scenario 1 (as part of ad-hoc discussions):\nAgreement:\nUse new tables for Te_NTN as part of NTN clauses.\nAdd tables for both FR1-NTN and FR2-NTN.\nAgreement: \nEarth-Moving scenario, where both GNSS-error and satellite error are removed, the legacy TN requirement values are applicable for Scenario 1:\nTe_NTN Timing Error Limit\nEarth-Fixed scenario, where GNSS-error is removed:\nOption 1 (Ericsson, MTK):\nTe_NTN Timing Error Limit\nOption 2 (CMCC):\nTe_NTN Timing Error Limit\nOption 3 (NOKIA):\nFR1-NTN:\nTe_NTN Timing Error Limit\nFR2-NTN:\nFor Fixed VSAT, requirement does not change with respect to NTN Pre-Rel-20:\nTe_NTN Timing Error Limit for fixed VSAT served by GSO and NGSO\nFor Mobile VSAT, requirement changes with respect to NTN Pre-Rel-20:\nTe_NTN Timing Error Limit for mobile VSAT served by GSO and NGSO\nOption 4: other options not precluded\nModerator Note: companies encouraged to bring justification with respect to the values."
+    },
+    {
+      "claim": "Thales records existing timing-command delay framework for FAC delay.",
+      "tdoc_id": "RP-262891",
+      "passage": "Issue: On the FAC delay requirement\nAgreement: Define FAC delay requirement using the existing TAC-delay requirement framework.\nNote: the FAC application delay requirement to be defined in the RF session.\nBackground:"
+    },
+    {
+      "claim": "The new WUS summary identifies post-Calgary email timing and scope.",
+      "tdoc_id": "R1-2611114",
+      "passage": "This contribution summarize the discussion during the email discussion as below:\n26.   [Post-127-R20-6GR-DL WUS-RRC state] Email discussion on observations for 6GR DL WUS from Dec.1st to Dec. 11th, 2026, Xin (vivo)\n6GR DL WUS in RRC connected (case 2, resource overhead)\nFurther refinement if any, to observation 1 to observation 8 together with assumptions in section 9.1 in R1-2610913\nRSRP RRM measurement accuracy\n6GR DL WUS operation in RRC connected\nCase 1: \nThe following has been agreed in RAN1#127:\nObservation\nAdopt observation 1 to observation 8 together with assumptions in section 9.1 in R1-2610913 in principle. \nNote: further refinement if any, can be done in post-RAN1 #127 email discussion (For light sleep during DL WUS monitoring, the results with DL-WUS/CDRX cycle larger than or equal to 40ms will be further discussed in post-RAN1 #127 email discussion)"
+    },
+    {
+      "claim": "Boston Thales report reproduces Calgary RAN4 unresolved RF FAC choices.",
+      "tdoc_id": "RP-262891",
+      "passage": "2.3.1.1 Decisions during RAN4#121\nRF Part (R4-2632758, Way Forward for [121][349] NR_NTN_GNSS_resilient, Approved)\nSub-topic description: Test configuration/Test conditions\nIssue 1-4-1: Discuss UE test configuration\nAgreement: \nNo GNSS-location shall be provided to UE when GNSS-resilient operation is tested, however, the necessary information required to enable the GNSS-resilient operation shall be provided to the UE.\nIssue 1-4-2: Channel model used for test configuration\nAgreement: Apply NGSO channel model defined in Rel-19 for verification of frequency error of GNSS-resilient NR NTN.\nSub-topic description: Information from RAN1\nIssue 2-1-3: FAC baseline principles from RAN1 - connected mode\nAgreement: With respect to the FAC in connected mode, RAN4 RF to consider the following baseline principles:\nThe closed-loop frequency control utilizes an accumulative (relative) adjustment mechanism as the baseline.\nThe UE updates its closed-loop frequency adjustment state by adding the relative delta value indicated in the FAC MAC CE to its current state.\nUE behaviour regarding the accumulated FAC/TAC state upon a change in the open-loop pre-compensation reference or satellite handover (e.g., retain, rebase, or reset).\nSub-topic description: Settling time\nIssue 2-5-1: Settling time capability\nIssue 2-5-2: Settling time value\nAgreement: 2 options for T_settle can be further considered:\nOption 1: Settling time is 8.93us for all bands and SCS’s. Derived as 1 symbol for 120 kHz SCS.\nOption 2: Not define T_settle, “frequency error requirement does not apply in the slot following FAC command”\nNote: The solution may depend on the FAC step size.\nSub-topic description: OCC and DMRS-bundling requirements\nIssue 2-6-1: New side condition\nAgreement: 2 Options can be further considered:\nOption 1: Define a new side condition for OCC and DMRS-bundling on phase continuity requirements applying only if no FAC application takes place during the measurement time window.\nOption 2: If FAC greater than 0.1 ppm, no need to keep phase continuity requirement."
+    },
+    {
+      "claim": "Apple documents RAN1 request, October baseline, and Calgary codebook evaluation scope.",
+      "tdoc_id": "R4-2630078",
+      "passage": "1\tIntroduction\nThe RAN1#126 LS [1] (RAN4-side R4-2620005) asked RAN4 (i) whether the amplitude and phase errors in the current coherent UL MIMO requirements will be revisited for 6G, especially for devices supporting more than two-port UL MIMO, and (ii) what amplitude/phase error model RAN4 can offer as an input to codebook evaluations.\nAt RAN4#120bis, Issue 3-5-1 of the Way Forward [2] agreed:\nTaking existing NR requirements for up to 4-Tx ports as starting points, including relevant side conditions.\nIt is not precluded to further optimise UL-MIMO requirements pending further study; at least the following aspects can be considered: cross-WG impact, network-assistant method, multiple coherent UL transmission accuracy levels.\nReply LS R4-2621640 [3] was approved and sent to RAN1, informing RAN1 of the above and requesting RAN1 feedback on whether there is motivation to update the existing NR requirements in 6G.\nIn the previous Apple contribution R4-2620022 [4], we proposed to reuse the TS 38.101-1 §6.4D.4 [5] construction (a bounded residual at the antenna connector per port pair, under defined validity side conditions) as the specification template for 6G, and to preserve the current residual values pending a RAN1 justification and multi-vendor UE feasibility.\nThis contribution focuses on coherent UL MIMO (Issue 3-5-1) and brings system-level simulation (SLS) evidence to support the Jeju baseline and the direction of a multi-stage, port-count-aware accuracy framework. DL/UL reciprocity (Issue 3-5-2) is addressed in a separate contribution."
+    },
+    {
+      "claim": "Ericsson describes Calgary terrestrial coexistence study simulation assumptions.",
+      "tdoc_id": "R4-2631688",
+      "passage": "2\tDiscussion\nThe simulation assumptions for co-existence have been highlighted below - -\nChannel BW\nDL – 400 MHz for BS with a single UE receiver of 200 MHz\nUL - two UEs are scheduled each of 200 MHz to a BS receiver of 400 MHz\nTN UE\nOmnidirectional UE with 0 dBi gain and no BF\n100% aggressor UE is PC2 and 100% victim UE is PC3\nUE NF is 13 dB\nTN BS\n52 dBm Tx power for 400 MHz channel BW\nBS vertical/ horizontal steering range is not considered\nFull array BF gain is assumed when two UEs are scheduled simultaneously\nUL SNR target\nSingle UL SNR target – 15 dB, 18 dB and 22 dB\nTwo tier UL SNR target – (22 dB, 15 dB) with a 70:30 split respectively\n\nUE indoor ratio for UMa – 20%"
+    },
+    {
+      "claim": "Ericsson identifies predicted measurement accuracy versus window length.",
+      "tdoc_id": "R4-2631479",
+      "passage": "Observation 1:\tAchieving the legacy measurement accuracy becomes very challenging as the prediction window increases.\nObservation 2:\tRAN2 has introduced UE capabilities for temporal Case A, temporal Case B, and frequency-domain prediction, with FR1/FR2 differentiation but without FDD/TDD differentiation.\nObservation 3:\tFor temporal domain prediction, the predicted RSRP values of Cell 1 and Cell 2 for relative accuracy requirement may correspond to different future time instances, according to UE capability and measurement object scheduling.\nObservation 4:\tThe current RAN4 assumption on the relative accuracy of inter-frequency prediction implies UE needs to predict RSRP values of two neighbor cells on different frequencies.\nProposals:\nProposal 1:\tRAN4 should first decide the maximum PW length supported by the temporal domain Case A requirements in Rel-20, considering the achievable prediction accuracy. The corresponding OW length and X should then be defined based on the supported maximum PW and the required prediction accuracy."
+    },
+    {
+      "claim": "Premise of editorial inference: Apple says useful tolerance needs gain relative to noncoherent modes.",
+      "tdoc_id": "R4-2630078",
+      "passage": "A framing point about the comparison in Figure 1 bears on how the residual value should be set. The gain delta between arms (NR Rel-15 vs. candidate codebook vs. Ideal CSI) is reported at the same coherence-error level for each arm — this tells us how much codebook design matters, but it does not by itself motivate a residual value. \"Same scheme with less error outperforms the same scheme with more error\" is tautological; it holds regardless of whether the resulting throughput is useful. The useful threshold for setting the residual value is instead the gain of coherent-UL-MIMO (any codebook, under the proposed residual) over the non-coherent codebook subset, i.e., SRS-selected TPMIs that do not rely on inter-port coherence (antenna-selection TPMIs, including ULFPTx-mode TPMIs that distribute power without combining). When that gain shrinks, the UE can declare non-coherent and fall back to the restricted codebook with no system-level loss, and the coherent transmission scheme loses its reason to exist at the proposed bound. The current SLS does not include a non-coherent baseline; this is identified as a follow-up SLS input and as an ask on the RAN1 side."
+    },
+    {
+      "claim": "Premise of editorial inference: WUS comparative gains vary with timing and measurement conditions.",
+      "tdoc_id": "R1-2611114",
+      "passage": "Updates in 2nd round \nObservation 2r3: Compared with CDRX only and serving cell RRM/RLM measurement performed by non-EE processing (case 1-1), 6GR DL WUS with/without CDRX and serving cell RRM/RLM measurement performed by non-EE processing (case 1-3/1-5) can provide\nFor FTP3 \n6GR DL WUS with/without CDRX can provide\nFor deep sleep during DL WUS monitoring, \nResults in [2],[5],[7],[10],[14],[21],[33] show that mean UE energy saving gain 15.27%~16.44% when WUS/CDRX cycle is 40ms in case 1-3/1-5 and CDRX cycle is 40ms in case 1-1, RRM/RLM cycle is 40ms in case 1-3/1-5 and 40ms in case 1-1\nResults in [2],[4],[5],[7],[11],[12],[14],[15],[33] show that mean UE energy saving gain 8.30%~14.65%when WUS/CDRX cycle is 160ms in case 1-3/1-5 and CDRX cycle is 160ms in case 1-1, RRM/RLM cycle is 160ms/160ms~480ms/160ms in case 1-3/1-5 and case 1-1\nResults in [10],[15],[21] show that mean UE energy saving gain 29.26%~30.42%when WUS/CDRX cycle is 20ms~40ms in case 1-3/1-5 and CDRX cycle is 40ms in case 1-1, RRM/RLM cycle is 40ms~160ms in case 1-3/1-5 and 40ms~160ms in case 1-1\nResults in [21] show that mean UE energy saving gain 1.64%~1.64% when WUS/CDRX cycle is 20ms in case 1-3/1-5 and CDRX cycle is 160ms in case 1-1, RRM/RLM cycle is 40ms in case 1-3/1-5 and 40ms in case 1-1\nResults in [11] show that mean UE energy saving gain 42.29%~50.73% when WUS/CDRX cycle is 5ms in case 1-3/1-5 and CDRX cycle is 160ms in case 1-1, RRM/RLM cycle is 160ms/80ms~160ms/160ms in case 1-3/1-5 and 160ms in case 1-1. The evaluation assumes all UEs share the same C-DRX/WUS configurations.\nResults in [11] show that mean UE energy saving gain 49.23%~57.64% when WUS/CDRX cycle is 10ms in case 1-3/1-5 and CDRX cycle is 160ms in case 1-1, RRM/RLM cycle is 160ms/80ms~160ms/160ms in case 1-3/1-5 and 160ms in case 1-1. The evaluation assumes all UEs share the same C-DRX/WUS configurations.\nResults in [34] show that mean UE energy saving gain 13.22%~13.89%when WUS/CDRX cycle is 80ms in case 1-3/1-5 and CDRX cycle is 80ms in case 1-1, RRM/RLM cycle is 640ms in case 1-3/1-5 and 640ms in case 1-1\nResults in [16],[26],[34] show that mean UE energy saving gain 6.62%~6.72%when WUS/CDRX cycle is 160ms in case 1-3/1-5 and CDRX cycle is 160ms in case 1-1, RRM/RLM cycle is 240ms/240ms~640ms/480ms in case 1-3/1-5 and 240ms~640ms in case 1-1\nResults in [12] show that mean UE energy saving gain 82.89%~82.89% when WUS/CDRX cycle is 160ms in case 1-5 and CDRX cycle is 160ms in case 1-1, RRM/RLM cycle is 480ms/160ms in case 1-5 and case 1-1. And PDCCH skipping is only assumed in case 1-5.\nFor light sleep during DL WUS monitoring, \nResults in [11],[16] show that mean UE energy saving gain 28.53%~30.44% when WUS/CDRX cycle is 5ms~20ms in case 1-3/1-5 and CDRX cycle is 160ms in casse 1-1, RRM/RLM cycle is 160ms~640ms in case 1-3/1-5 and 160ms~640ms in case 1-1\nFor IM\n6GR DL WUS with/without CDRX can provide\nFor deep sleep during DL WUS monitoring, \nResults in [5],[7],[10],[21],[33] show that mean UE energy saving gain 39.18%~39.40% when WUS/CDRX cycle is 40ms in case 1-3/1-5 and CDRX cycle is 40ms in case 1-1, RRM/RLM cycle is 40ms in case 1-3/1-5 and 40ms in case 1-1 \nResults in [5],[7],[10],[12],[33] show that mean UE energy saving gain 27.78%~35.46% when WUS/CDRX cycle is 160ms~320ms in case 1-3/1-5 and CDRX cycle is 160ms~320ms in case 1-1, RRM/RLM cycle is 160ms/160ms~960ms/320ms in case 1-3/1-5 and 160ms~960ms in case 1-1\nResults in [10],[21] show that mean UE energy saving gain 58.52%~58.82% when WUS/CDRX cycle is 20ms~40ms in case 1-3/1-5 and CDRX cycle is 40ms in case 1-1, RRM/RLM cycle is 40ms~160ms in case 1-3/1-5 and 40ms in case 1-1\nResults in [10],[34] show that Mean UE energy saving gain 18.04%~18.24% when WUS/CDRX cycle is 160ms~320ms in case 1-3/1-5 and CDRX cycle is 160ms~320ms in case 1-1, RRM/RLM cycle is 640ms in case 1-3/1-5 and 320ms~640ms in case 1-1\nResults in [12] show that mean UE energy saving gain 77.03%~77.03% when WUS/CDRX cycle is 320ms in case 1-5 and CDRX cycle is 320ms in case 1-1, RRM/RLM cycle is 960ms/320ms in case 1-5 and case 1-1\nFor XR\n6GR DL WUS with/without CDRX can provide\nResults in [12],[14] show that mean UE energy saving gain 24.8%~38.01%."
+    },
+    {
+      "claim": "Premise of editorial inference: Qualcomm reports known-bit and missed-DCI vulnerability.",
+      "tdoc_id": "R1-2610824",
+      "passage": "Observation 14: For HARQ-ACK codebook with known bits (e.g., in Type-1 HARQ-ACK codebook) as identified in [32], the performance of enhanced PC-Polar codes in [33] and [34] are very sensitive to the position of the actual information bits. Compared to 5G RM and enhanced RM codes, performance loss of more than 2.5 dB is observed for certain HARQ-ACK payload.\nObservation 15: NR NM code and the enhanced RM codes are robust against missing last DCI at the UE due to nested code structure. The (enhanced) PC-Polar code (and its variants) is sensitive to missing DCI on the UE side, resulting in increased BLER and NACK to ACK error rate and increased false alarm rate compared to 5G NR RM code and enhanced RM codes. \nWe have the following proposals:"
+    },
+    {
+      "claim": "Premise of editorial inference: Apple identifies missing physical reference for undetectable predicted cells.",
+      "tdoc_id": "R4-2630500",
+      "passage": "Observation 9: The RSRP difference agreed by RAN2 for inter-frequency prediction requires a ground truth result, and the TS 38.133 measurement requirements apply only to a detectable cell. No ground truth result is available for a predicted cell that is not detectable during the monitoring window."
+    },
+    {
+      "claim": "The first-round FTP3 light-sleep result is a negative saving of 5.50% with matched 160 ms cycles.",
+      "tdoc_id": "R1-2611114",
+      "passage": "For light sleep during DL WUS monitoring, the results with DL-WUS/CDRX cycle larger than or equal to 40ms will be further discussed in post-RAN1 #127 email discussion)\nPlease share your views if any to the below questions. \nQuestion 1: what’s your opinion on’ For light sleep during DL WUS monitoring, the results with DL-WUS/CDRX cycle larger than or equal to 40ms’? \nComments for further refinements, if any to the adopted observation 1-observation 8 in principle in section 9.1 in R1-2610913  \nObservation 2r1: Compared with CDRX only and serving cell RRM/RLM measurement performed by non-EE processing (case 1-1), 6GR DL WUS with/without CDRX and serving cell RRM/RLM measurement performed by non-EE processing (case 1-3/1-5) can provide\nFor FTP3 \n6GR DL WUS with/without CDRX can provide\nFor deep sleep during DL WUS monitoring, \nResults in [2],[5],[7],[10],[14],[21],[33] show that mean UE energy saving gain 14.02%~15.80% when WUS/CDRX cycle is 40ms~80ms in case 1-3/1-5 and CDRX cycle is 40ms~160ms in case 1-1, RRM/RLM cycle is 40ms in case 1-3/1-5 and 40ms in case 1-1\nResults in [2],[4],[5],[7],[11],[12],[14],[15],[21],[33] show that mean UE energy saving gain 8.36%~21.39%when WUS/CDRX cycle is 160ms in case 1-3/1-5 and CDRX cycle is 160ms in case 1-1, RRM/RLM cycle is 40ms~160ms in case 1-3/1-5 and 40ms~160ms in case 1-1\nResults in [10],[15],[21] show that mean UE energy saving gain 29.43%~30.34%when WUS/CDRX cycle is 20ms~40ms in case 1-3/1-5 and CDRX cycle is 40ms~80ms in case 1-1, RRM/RLM cycle is 40ms~160ms in case 1-3/1-5 and 40ms~160ms in case 1-1\nResults in [21] show that mean UE energy saving gain 1.64%~1.64% when WUS/CDRX cycle is 20ms in case 1-3/1-5 and CDRX cycle is 160ms in case 1-1, RRM/RLM cycle is 40ms in case 1-3/1-5 and 40ms in case 1-1\nResults in [11] show that mean UE energy saving gain 42.29%~50.73% when WUS/CDRX cycle is 5ms in case 1-3/1-5 and CDRX cycle is 160ms in case 1-1, RRM/RLM cycle is 80/160ms in case 1-3/1-5 and 160ms in case 1-1\nResults in [11] show that mean UE energy saving gain 49.23%~57.64% when WUS/CDRX cycle is 10ms in case 1-3/1-5 and CDRX cycle is 160ms in case 1-1, RRM/RLM cycle is 80/160ms in case 1-3/1-5 and 160ms in case 1-1\nResults in [34] show that mean UE energy saving gain 13.22%~13.89%when WUS/CDRX cycle is 80ms in case 1-3/1-5 and CDRX cycle is 80ms in case 1-1, RRM/RLM cycle is 640ms in case 1-3/1-5 and 640ms in case 1-1\nResults in [16],[26],[34] show that mean UE energy saving gain 6.62%~6.72%when WUS/CDRX cycle is 160ms in case 1-3/1-5 and CDRX cycle is 160ms in case 1-1, RRM/RLM cycle is 240ms~640ms in case 1-3/1-5 and 240ms~640ms in case 1-1\nFor light sleep during DL WUS monitoring, \nResults in [5] show that mean UE energy saving gain 8.07%~8.07% when WUS/CDRX cycle is 40ms in case 1-3/1-5 and CDRX cycle is 40ms in case 1-1, RRM/RLM cycle is 40ms in case 1-3/1-5 and 40ms in case 1-1\nResults in [5],[15] show that mean UE energy saving gain -5.50%~-5.50%when WUS/CDRX cycle is 160ms in case 1-3/1-5 and CDRX cycle is 160ms in case 1-1, RRM/RLM cycle is 160ms in case 1-3/1-5 and 160ms in case 1-1\nResults in [4],[15] show that mean UE energy saving gain 18.33%~18.65% when WUS/CDRX cycle is 40ms in case 1-3/1-5 and CDRX cycle is 40ms in case 1-1, RRM/RLM cycle is 160ms in case 1-3/1-5 and 160ms in case 1-1\nResults in [16] show that mean UE energy saving gain 16.62%~16.86% when WUS/CDRX cycle is 80ms in case 1-3/1-5 and CDRX cycle is 160ms in case 1-1, RRM/RLM cycle is 640ms in case 1-3/1-5 and 640ms in case 1-1\nResults in [11],[16] show that mean UE energy saving gain 28.53%~30.44% when WUS/CDRX cycle is 5ms~20ms in case 1-3/1-5 and CDRX cycle is 160ms in casse 1-1, RRM/RLM cycle is 160ms~640ms in case 1-3/1-5 and 160ms~640ms in case 1-1"
+    },
+    {
+      "claim": "The updated second-round observation retains only a different light-sleep comparison with shorter WUS cycles for FTP3, so the first-round 160 ms result cannot be assumed resolved.",
+      "tdoc_id": "R1-2611114",
+      "passage": "Updates in 2nd round \nObservation 2r3: Compared with CDRX only and serving cell RRM/RLM measurement performed by non-EE processing (case 1-1), 6GR DL WUS with/without CDRX and serving cell RRM/RLM measurement performed by non-EE processing (case 1-3/1-5) can provide\nFor FTP3 \n6GR DL WUS with/without CDRX can provide\nFor deep sleep during DL WUS monitoring, \nResults in [2],[5],[7],[10],[14],[21],[33] show that mean UE energy saving gain 15.27%~16.44% when WUS/CDRX cycle is 40ms in case 1-3/1-5 and CDRX cycle is 40ms in case 1-1, RRM/RLM cycle is 40ms in case 1-3/1-5 and 40ms in case 1-1\nResults in [2],[4],[5],[7],[11],[12],[14],[15],[33] show that mean UE energy saving gain 8.30%~14.65%when WUS/CDRX cycle is 160ms in case 1-3/1-5 and CDRX cycle is 160ms in case 1-1, RRM/RLM cycle is 160ms/160ms~480ms/160ms in case 1-3/1-5 and case 1-1\nResults in [10],[15],[21] show that mean UE energy saving gain 29.26%~30.42%when WUS/CDRX cycle is 20ms~40ms in case 1-3/1-5 and CDRX cycle is 40ms in case 1-1, RRM/RLM cycle is 40ms~160ms in case 1-3/1-5 and 40ms~160ms in case 1-1\nResults in [21] show that mean UE energy saving gain 1.64%~1.64% when WUS/CDRX cycle is 20ms in case 1-3/1-5 and CDRX cycle is 160ms in case 1-1, RRM/RLM cycle is 40ms in case 1-3/1-5 and 40ms in case 1-1\nResults in [11] show that mean UE energy saving gain 42.29%~50.73% when WUS/CDRX cycle is 5ms in case 1-3/1-5 and CDRX cycle is 160ms in case 1-1, RRM/RLM cycle is 160ms/80ms~160ms/160ms in case 1-3/1-5 and 160ms in case 1-1. The evaluation assumes all UEs share the same C-DRX/WUS configurations.\nResults in [11] show that mean UE energy saving gain 49.23%~57.64% when WUS/CDRX cycle is 10ms in case 1-3/1-5 and CDRX cycle is 160ms in case 1-1, RRM/RLM cycle is 160ms/80ms~160ms/160ms in case 1-3/1-5 and 160ms in case 1-1. The evaluation assumes all UEs share the same C-DRX/WUS configurations.\nResults in [34] show that mean UE energy saving gain 13.22%~13.89%when WUS/CDRX cycle is 80ms in case 1-3/1-5 and CDRX cycle is 80ms in case 1-1, RRM/RLM cycle is 640ms in case 1-3/1-5 and 640ms in case 1-1\nResults in [16],[26],[34] show that mean UE energy saving gain 6.62%~6.72%when WUS/CDRX cycle is 160ms in case 1-3/1-5 and CDRX cycle is 160ms in case 1-1, RRM/RLM cycle is 240ms/240ms~640ms/480ms in case 1-3/1-5 and 240ms~640ms in case 1-1\nResults in [12] show that mean UE energy saving gain 82.89%~82.89% when WUS/CDRX cycle is 160ms in case 1-5 and CDRX cycle is 160ms in case 1-1, RRM/RLM cycle is 480ms/160ms in case 1-5 and case 1-1. And PDCCH skipping is only assumed in case 1-5.\nFor light sleep during DL WUS monitoring, \nResults in [11],[16] show that mean UE energy saving gain 28.53%~30.44% when WUS/CDRX cycle is 5ms~20ms in case 1-3/1-5 and CDRX cycle is 160ms in casse 1-1, RRM/RLM cycle is 160ms~640ms in case 1-3/1-5 and 160ms~640ms in case 1-1"
+    },
+    {
+      "claim": "The moderator records assumptions linking light sleep to the offset before PDCCH monitoring.",
+      "tdoc_id": "R1-2611114",
+      "passage": "For DL- WUS monitoring in light sleep, companies[4][5][15][16] assume the time offset between DL-WUS and the start of triggered PDCCH monitoring allows UE waking up from light sleep for PDCCH monitoring, and UE doesn’t enter deep sleep for this case."
+    },
+    {
+      "claim": "Apple describes why a predicted power report does not necessarily establish target timing readiness.",
+      "tdoc_id": "R4-2630500",
+      "passage": "Observation 6: An inference report carries predicted results for the target cell and, according to LGE, \"does not provide cell timing information\". The known TCI state conditions for AI/ML beam management apply to TCI states on a serving cell."
+    },
+    {
+      "claim": "MediaTek et al. describe the existing emission baseline for independently deployed operators and the effect on maximum transmit power.",
+      "tdoc_id": "R4-2631892",
+      "passage": "ACLR requirements in 3GPP were originally defined considering two Operators (“A” and “B”) operating in adjacent spectrum, each with its own site deployment independent of each other in an “uncoordinated” scenario. Those ACLR requirements (and correspondingly SEM) put restrictions on available maximum transmission power for low modulation orders with medium/large RB allocations (in terms of MPR), as highlighted in section 4.2.\nObservation 1: Out-of-band emission requirements can restrict UL Tx power and hence achievable UL performance.\nOver the last decade, sharing of the same network sites by more than one operator has become an increasingly attractive trend to enable deployment cost reduction. Verizon feedback suggests that, in the USA, collocation is prevalent mainly in Suburban deployments. In such environments, where there is not complete collocation, “loose” collocation is often targeted where sites of different operators are deployed close to each other. Therefore, the assumptions on site deployments always being “uncoordinated/non-collocated” may NOT reflect true deployments in the 6G timeframe. In other geographical regions, different network site sharing strategies may apply today or in the future.\nObservation 2: 3GPP assumes independent site deployments between adjacent operators for defining fixed ACLR requirements for the UE. However, more than one operator sharing the same site (or almost collocated) is increasingly common in real deployments (e.g. especially in Suburban environments in USA)."
+    },
+    {
+      "claim": "AccelerComm describes the fixed 32-bit RM mother code and the NR polar framework including rate matching, bit selection, interleaving and frozen/parity-check positions.",
+      "tdoc_id": "R1-2610309",
+      "passage": "NR RM coding for very short UCI is based on a fixed mother code length of 32. This may limit the performance that can be achieved at low code rates, where 3–11-bit UCI payloads may be scheduled in practical systems. By contrast, NR polar coding already supports a larger mother code length and a flexible code construction procedure [2]-[7]. In particular, a mother code length of up to N=256 is supported in NR for 12-bit UCI, as shown in Figure 1 below (also Figure 14 of [7]).\nFigure 1. Combinations of information block length A, encoded block length G and mother block length N used for polar-coded UCI payloads in 5G NR [7].\nThe main NR polar coding chain includes the polar transform, reliability sequence, rate matching, bit selection, channel interleaving, frozen-bit insertion and PC-frozen-bit insertion [7]. These functions are already part of the NR polar coding framework, as detailed in Figure 2.\nFigure 2. Flow chart for generating the info/frozen and PC-bit positions [7].\nThe flexibility of the NR polar construction is reflected in the frozen and PC bit insertion procedure. As described in [7], after determining the polar core block length N and the corresponding NR polar sequence, the positions of the K information and CRC bits and the positions of the N−K frozen and PC bits are determined, as illustrated in Figure 2 above (also Figure 17 of [7]). This process requires knowledge of the rate-matching parameters, including the encoded block segment length E, and bit positions corresponding to puncturing or shortening are used for frozen bits [7]. In the decoder, the same process is used to determine the positions of the frozen and PC bits [7].\nThis shows that the frozen and PC-bit positions in NR polar coding are already configuration-dependent, rather than fixed independently of the code parameters. Hence, supporting 3–11-bit UCI can be considered as an extension of the existing NR polar code-profile configuration to a shorter payload range, rather than a fundamentally different encoder and decoder architecture. From an implementation perspective, the main change is expected to be the additional configuration of the information, frozen and PC-frozen bit positions for the shorter payload range, while allowing reuse of the existing NR polar SCL decoder framework used for short UCI payloads. Furthermore, some adaptation of the CRC mechanism may be expected, if CRC is not used for 3–11-bit UCI."
+    },
+    {
+      "claim": "Samsung describes the existing NR wake-up indications and proposed switching between DL WUS and PDCCH monitoring.",
+      "tdoc_id": "R1-2609625",
+      "passage": "NR introduced multiple DL wake-up indications that provide similar functionality, such as WUS (introduced in Rel-19), DCP (DCI Format 2_6) for RRC CONNECTED state UEs (introduced in Rel-16) and PEI (DCI Format 2_7) for RRC IDLE state UEs (introduced in Rel-17). In order to minimize duplicated options for the same functionality, a new study item was approved to identify solutions for DL WUS of OFDM based sequence in 6GR Day 1 in RAN1#122bis, with the primary purpose of waking up the UE to monitor PDCCH, which can be shown as following:"
+    },
+    {
+      "claim": "Samsung describes the existing NR wake-up indications and proposed switching between DL WUS and PDCCH monitoring.",
+      "tdoc_id": "R1-2609625",
+      "passage": "Proposal 7: One basic principle to switch between PDCCH and DL WUS monitoring is that DL WUS monitoring can be enabled when the UE stops PDCCH monitoring, and vice versa."
+    },
+    {
+      "claim": "Thales report describes the network-provided GNSS resilience assistance and RAN4 initial timing requirement choices.",
+      "tdoc_id": "RP-262891",
+      "passage": "Issue: Initial Transmit Timing Requirement for Scenario 1\nBackground:\n2/ \nIssue: Remove UE GNSS-positioning margin from Te_NTN. \nAgreement: Updated agreement with new aspects (as part of ad-hoc discussions):\nExact Te_NTN values for Scenario 1 to be further discussed.\nFollow RAN1 initial transmit timing equation to update RAN4 spec\nIssue 1-4-4: UE transmit timing for Satellite Access – Scenario 1\nWay Forward:\nOption1: For the reference point of the initial transmit timing requirement, update the equation to .\n is the additional higher-layer configured TA offset introduced by RAN1\nThe definition of the parameters in the equation need to be further aligned with RAN1\nOption 2:  (to be further aligned with equation defined in RAN1)\nNote: refer to the agreement in previous meetings.\nOption 3: Other option not precluded, according to RAN1 decision.\nIssue 1-4-5: GNSS-resilient Te_NTN for Scenario 1 (as part of ad-hoc discussions):\nAgreement:\nUse new tables for Te_NTN as part of NTN clauses.\nAdd tables for both FR1-NTN and FR2-NTN.\nAgreement: \nEarth-Moving scenario, where both GNSS-error and satellite error are removed, the legacy TN requirement values are applicable for Scenario 1:\nTe_NTN Timing Error Limit\nEarth-Fixed scenario, where GNSS-error is removed:\nOption 1 (Ericsson, MTK):\nTe_NTN Timing Error Limit\nOption 2 (CMCC):\nTe_NTN Timing Error Limit\nOption 3 (NOKIA):\nFR1-NTN:\nTe_NTN Timing Error Limit\nFR2-NTN:\nFor Fixed VSAT, requirement does not change with respect to NTN Pre-Rel-20:\nTe_NTN Timing Error Limit for fixed VSAT served by GSO and NGSO\nFor Mobile VSAT, requirement changes with respect to NTN Pre-Rel-20:\nTe_NTN Timing Error Limit for mobile VSAT served by GSO and NGSO\nOption 4: other options not precluded\nModerator Note: companies encouraged to bring justification with respect to the values."
+    },
+    {
+      "claim": "DOCOMO proposes 0.01 ppm in Msg2 and explains the comparison to spacing-scaled options.",
+      "tdoc_id": "R1-2610396",
+      "passage": "At RAN1#126bis, it was agreed to down-select one of three granularity frameworks for the FAC in Msg2: an SCS-based granularity with k = [8] (Option 1), a ppm-based granularity with X = [0.01] ppm (Option 2), and an SCS-based granularity with k selected such that the granularity, when converted to ppm, is less than 0.01 ppm (Option 3).\nFor Option 1, the FAC step and range in Hz scale with SCS, allowing the FAC resolution to be directly related to the UL waveform. When a larger SCS is configured, a larger Doppler shift can also be accommodated to some extent. However, SCS takes discrete values and does not necessarily scale proportionally with carrier frequency. Therefore, with a single value of k and a single FAC field size, the FAC range or resolution may be excessive or insufficient for some combinations of frequency band and SCS.\nFor Option 2, the FAC step and range in Hz scale with carrier frequency. Since Doppler shift in Hz also scales with carrier frequency, a common ppm granularity and FAC field size allow the FAC step and range to scale consistently with the required Doppler correction across different frequency bands.\nOption 3 takes the equivalent ppm accuracy into account. However, it requires k to be selected depending on the combination of SCS and carrier frequency, so the resulting granularity in ppm still varies with that combination. Option 2 achieves the target ppm accuracy directly, with a single parameter. It therefore provides a simpler and more consistent common framework. Furthermore, 0.01 ppm is also the target accuracy referred to in Option 3. Therefore, X = 0.01 ppm can be adopted for Option 2.\nObservation 4:\nOption 1 scales the FAC step and range in Hz with SCS, whereas Option 2 scales them with carrier frequency. Since Doppler shift in Hz also scales with carrier frequency, Option 2 allows a common FAC granularity and field size to cover different frequency bands more consistently. Option 3 considers the equivalent ppm accuracy but requires SCS-dependent parameter selection.\nProposal 4:"
+    },
+    {
+      "claim": "DOCOMO explicitly proposes 0.01 ppm in Msg2.",
+      "tdoc_id": "R1-2610396",
+      "passage": "For the FAC granularity in Msg2, down-select Option 2 with X = 0.01 ppm."
+    },
+    {
+      "claim": "The agreed SCS/256 command unit implies 15000/256 = 58.59375 Hz and 120000/256 = 468.75 Hz at the stated example spacings.",
+      "tdoc_id": "R1-2611085",
+      "passage": "FAC granularity (applicable to both Msg2 and Connected Mode MAC CE) is SCS / 256."
+    },
+    {
+      "claim": "Qualcomm distinguishes implementations requiring settling and proposes capability signaling and 8.93 microseconds.",
+      "tdoc_id": "R4-2631992",
+      "passage": "There can be UE implementations which do not require any settling time at FAC application point, especially assuming FAC application point is set at a symbol boundary. If UE can apply the frequency correction e.g. within CP, then there should be no impact to the operation. This can be possibly e.g. with frequency correction being done fully digitally in baseband, or having a fast PLL settling. As such, a UE needing a settling time should indicate a capability that it needs a settling time.\nIn FR2, where frequency corrections are larger and CP is shorter, it becomes more likely that some settling time is needed. Based on our evaluation, approximately 1 symbol for FR2 with 120 kHz (8.93 us) is sufficient settling time for FAC application. FR1 should not require longer settling time.  \nProposal 3: UEs needing a settling time should indicate a related capability, as all UEs do not need any settling time for FAC application."
+    },
+    {
+      "claim": "Qualcomm suggests 8.93 microseconds settling time.",
+      "tdoc_id": "R4-2631992",
+      "passage": "Proposal 4: Settling time can be around 1 symbol for 120 kHz SCS, i.e. 8.93us. FR1 settling time does not need to be longer."
+    },
+    {
+      "claim": "Apple proposes an exclusion of the next slot for a step greater than 0.1 ppm.",
+      "tdoc_id": "R4-2630076",
+      "passage": "Proposal 4 — No explicit T_settle: No explicit T_settle duration is specified. For FAC steps exceeding ±0.1 ppm, the frequency-error measurement in the UL slot immediately following the FAC application point is excluded from the ±0.1 ppm / 1 ms requirement; the in-lock accuracy resumes in the next slot."
+    },
+    {
+      "claim": "Thales records the two candidate settling treatments in the approved RAN4 work plan.",
+      "tdoc_id": "RP-262891",
+      "passage": "Issue 2-5-2: Settling time value\nAgreement: 2 options for T_settle can be further considered:\nOption 1: Settling time is 8.93us for all bands and SCS’s. Derived as 1 symbol for 120 kHz SCS.\nOption 2: Not define T_settle, “frequency error requirement does not apply in the slot following FAC command”\nNote: The solution may depend on the FAC step size."
+    },
+    {
+      "claim": "Apple describes how joint channel estimation across the application boundary cannot assume continuous phase.",
+      "tdoc_id": "R4-2630076",
+      "passage": "A FAC step larger than 0.1 ppm, applied at a slot boundary, introduces a phase discontinuity in the UL waveform at that boundary. This is acceptable from an RF perspective because TS 38.101-5 [8] does not impose a slot-to-slot phase continuity requirement; the FAC is deliberately a state change. However, joint channel estimation across the boundary cannot assume a continuous phase, so the DMRS bundling requirement in TS 38.101-5 clause 6.4.2.2 and OCC phase continuity requirement in clause 6.4.2.3 must be excluded across the slot boundary at which the FAC is applied. DMRS bundling resumes once the new frequency state is established in the slot immediately after the FAC application."
+    }
+  ],
+  "coverage_gaps": [
+    {
+      "domain": "waveform_modulation",
+      "reason": "Surveyed RAN1 10.2.1/10.3.2 and RAN4 8.2.1/8.2.3. Huawei/HiSilicon R1-2609305 reports offset-QPSK FDSS-SE gains up to 1.5 dB under evaluated conditions and vivo R4-2630988 wants filter parameter set and extension/truncation ratio before settling mask values. Earlier December 5 and 12 reports covered modulation tables and filter assumptions; November 28 covered conformance reference. Defer a further waveform story until filter/ratio-specific comparison and RF mask values are available. The Huawei numerical result depends on PA model and resource allocation; the extraction lacks actual per-MCS optimal adjustment ratios."
+    },
+    {
+      "domain": "control_access",
+      "reason": "Initial access, control scheduling, retransmission and configured transmissions surveyed in RAN1 10.5.1/10.5.2/10.5.4/10.5.5. The late R1-2611091 OPPO summary enumerates BSR contention-based PUSCH observations but omits their actual contents (tables); no performance or agreement can be reconstructed. Short UCI coding offers a distinct developed control area."
+    },
+    {
+      "domain": "sensing",
+      "reason": "RAN1 10.8 and RAN4 8.10 surveyed. R1-2611014 lists January priorities for evaluation observations and normative candidates and explicitly leaves pulse-like peak-to-average ratio definition open. Ericsson R4-2632011 argues switching-time requirements depend on pulse width, available modes and blind-zone coverage. Earlier December 5 and November 21 reports covered device sensing, scenario dependence and testing. Defer further ISAC until comparative waveform results and actual common parameter table are available; the final summary body also refers to RAN1#126 despite the Calgary header."
+    },
+    {
+      "domain": "mobility_measurements",
+      "reason": "RAN4 8.6, 7.16 and RAN1 10.5.1.1 surveyed. Recent December 12 coverage already addresses handover preparation and synchronization raster and December 5 shared-beam measurements. Current report covers newly examined AI mobility measurement conditions; standalone conventional mobility not repeated. The prediction section handles a separate Release-20 measurement problem."
+    },
+    {
+      "domain": "release20_features",
+      "reason": "RAN1 9 and RAN4 7 surveyed including MIMO phase 6, ambient IoT, AI/ML and NTN. December 12 addressed ambient IoT collisions and sensitivity; active Release-20 AI mobility and GNSS resilience developed here. Other feature-specific change requests and HPUE/aggregation basket work require additional cross-specification analysis, especially where extraction omits tables."
+    },
+    {
+      "domain": "satellite_ntn",
+      "reason": "R1-2611092 December 11 moderator summary proposes trimmed mean and averages for small sample counts; linked spreadsheet is missing, so no link-budget numbers inferred. RP-262939 Boston downlink-compensation summary was reviewed; proposals concern cell-specific compensation reference point and separate configurations, plenary disposition not established by this text. GNSS resilience has stronger documented RAN1 liaison plus Boston status evidence."
+    },
+    {
+      "domain": "spectrum_rf",
+      "reason": "RAN4 coexistence, bands/aggregation, antenna count, testing and RF items surveyed. R4-2630539 contains only calibration table headings for suburban macro; R4-2630301 likewise loses result tables/figures. Cannot independently compare numeric Ericsson urban macro results to those suburban results; report the stated MediaTek geometry sensitivity instead."
+    },
+    {
+      "domain": "energy_saving",
+      "reason": "The moderator first-round matched 160 ms light-sleep FTP3 entry showed -5.50% saving and is absent from the revised second-round observation. The updated shorter-cycle light-sleep comparison cannot resolve that discrepancy. Figure-based case comparisons were not reconstructed."
+    }
+  ]
+}
