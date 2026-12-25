@@ -4,7 +4,7 @@ Static site built with [Hugo](https://gohugo.io), deployed on GitHub Pages.
 
 ## Prerequisites
 
-- **Hugo** (extended edition, >= 0.120)
+- **Hugo 0.145.0** (extended edition), matching the version pinned in `.github/workflows/hugo.yml` and the local `../hugo` binary used by the scheduled roundup. Update both together and verify the site before upgrading.
 
 ## Development
 

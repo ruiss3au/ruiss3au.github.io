@@ -20,7 +20,8 @@ jobs:
       - uses: actions/checkout@v4
       - uses: peaceiris/actions-hugo@v3
         with:
-          hugo-version: 'latest'
+          # Match ../hugo used by local builds and the scheduled roundup.
+          hugo-version: '0.145.0'
           extended: true
       - run: hugo --minify
       - uses: actions/upload-pages-artifact@v3

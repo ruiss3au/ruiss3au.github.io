@@ -8,7 +8,7 @@ Ruiss3au owns drafting, verification, coverage tracking, Hugo validation and loc
 
 ## Running and checking
 
-Run `bash scripts/weekly-roundup.sh` from any directory. Use `bash scripts/weekly-roundup.sh --check` to snapshot the database and count candidates without calling Codex or creating publication commits. Requires Python 3.9+, Node, Codex CLI with unattended authentication, GNU timeout, the sibling 3gppedia checkout and `../hugo`. The runner uses the configured Codex model and its allowance. It never starts extraction or paid extraction analysis.
+Run `bash scripts/weekly-roundup.sh` from any directory. Use `bash scripts/weekly-roundup.sh --check` to snapshot the database and count candidates without calling Codex or creating publication commits. Requires Python 3.9+, Node, Codex CLI with unattended authentication, GNU timeout, the sibling 3gppedia checkout and `../hugo` (Hugo 0.145.0 extended). GitHub Pages builds pin the same version in `.github/workflows/hugo.yml`; update both together and verify the site before upgrading. The runner uses the configured Codex model and its allowance. It never starts extraction or paid extraction analysis.
 
 The machine must be on. Cron does not catch up after downtime: run manually if missed. The next run detects changes since saved evidence fingerprints, including delayed analysis of older documents.
 
